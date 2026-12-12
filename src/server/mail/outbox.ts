@@ -36,12 +36,12 @@ function defaultSender(): Sender {
     };
   }
   // Üretimde sessizce dosyaya yazmak e-postaların kaybolmasına yol açar: hata ver, kayıtlar kuyrukta beklesin
-  if (process.env.NODE_ENV === "production") {
+  if (process.env.NODE_ENV === "production" && process.env.MAIL_DEV_FILES !== "1") {
     return async () => {
       throw new Error("SMTP_URL tanımlı değil");
     };
   }
-  // Geliştirme: gerçek gönderim yerine dosyaya yaz (storage/mail-dev)
+  // Geliştirme / yerel deneme (MAIL_DEV_FILES=1): gerçek gönderim yerine dosyaya yaz (storage/mail-dev)
   return async (m) => {
     const dir = path.resolve(process.env.STORAGE_DIR || "./storage", "mail-dev");
     await mkdir(dir, { recursive: true });

@@ -1,0 +1,59 @@
+# Kendi bilgisayarında denemek için (Docker Desktop yeterli):
+#   docker compose -f docker-compose.local.yml up --build
+# Sonra tarayıcıda http://localhost:3000 adresini aç.
+# Buradaki şifreler YALNIZCA yerel deneme içindir; canlı ortamda deploy/ klasörünü kullan.
+name: gamejam-yerel
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: gamejam
+      POSTGRES_USER: gamejam
+      POSTGRES_PASSWORD: yerel_deneme_sifresi
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gamejam -d gamejam"]
+      interval: 3s
+      retries: 30
+
+  setup:
+    build: .
+    image: gamejam-app:latest
+    environment: &env
+      DATABASE_URL: postgresql://gamejam:yerel_deneme_sifresi@db:5432/gamejam
+      APP_URL: http://localhost:3000
+      AUTH_SECRET: yerel-deneme-icin-gizli-anahtar-canlida-kullanma
+      MAIL_DEV_FILES: "1"
+      ALLOW_PROD_SEED: "1"
+    # Şemayı kurar; veritabanı boşsa demo verisini yükler (parola: DemoSifre2026)
+    command: ["sh", "-c", "npx prisma migrate deploy && node scripts/local-setup.mjs"]
+    depends_on:
+      db: { condition: service_healthy }
+    restart: "no"
+
+  app:
+    image: gamejam-app:latest
+    init: true
+    environment: *env
+    ports:
+      - "3000:3000"
+    volumes:
+      - storage:/data/storage
+    depends_on:
+      setup: { condition: service_completed_successfully }
+
+  worker:
+    image: gamejam-app:latest
+    init: true
+    command: ["npm", "run", "worker"]
+    environment: *env
+    volumes:
+      - storage:/data/storage
+    depends_on:
+      setup: { condition: service_completed_successfully }
+
+volumes:
+  db-data:
+  storage:

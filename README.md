@@ -24,7 +24,19 @@ Balıkesir Üniversitesi Teknokent'te düzenlenen **Oyun Geliştirme Kampı ve G
 | Dosya | file-type, sharp, pdf-lib | İçerik bazlı tür tespiti, görsellerin yeniden kodlanması, sertifika üretimi |
 | Test | Vitest (birim + entegrasyon), Playwright (duman testi) | |
 
-## Hızlı başlangıç (yerel)
+## En hızlı deneme (Docker Desktop ile)
+
+Bilgisayarında yalnızca [Docker Desktop](https://www.docker.com/products/docker-desktop/) kurulu olması yeterli:
+
+```bash
+git clone https://github.com/ece-cevik/GameJam-Donem-Odevi.git
+cd GameJam-Donem-Odevi
+docker compose -f docker-compose.local.yml up --build
+```
+
+İlk açılış birkaç dakika sürer. Ardından **http://localhost:3000** adresini aç; demo hesaplarıyla (parola `DemoSifre2026`) giriş yapabilirsin. Durdurmak için `Ctrl+C`, verileri tamamen silmek için `docker compose -f docker-compose.local.yml down -v`.
+
+## Hızlı başlangıç (geliştirici)
 
 Gereksinimler: Node.js 22+, PostgreSQL 16+.
 
