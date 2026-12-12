@@ -1,26 +1,89 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Tasarım belirteçleri: açık/koyu tema + etkinliğe özel renkler (--brand, --accent) */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #f6f6fb;
+  --bg-elev: #ffffff;
+  --fg: #12121a;
+  --muted: #5d5d73;
+  --line: #e3e3ee;
+  --brand: #7c3aed;
+  --accent: #0891b2;
+  --danger: #dc2626;
+  --ok: #059669;
+  --warn: #d97706;
+  --glow: 0.18;
+}
+.dark {
+  --bg: #07070d;
+  --bg-elev: #11111b;
+  --fg: #ececf4;
+  --muted: #9a9ab3;
+  --line: #23233a;
+  --brand: #8b5cf6;
+  --accent: #22d3ee;
+  --glow: 0.35;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-elev: var(--bg-elev);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-accent: var(--accent);
+  --color-danger: var(--danger);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --font-sans: var(--font-event, var(--font-space)), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+html { color-scheme: light; }
+html.dark { color-scheme: dark; }
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
 }
+
+/* Arka plan: ızgara + marka renginde yumuşak ışıma */
+.bg-grid {
+  background-image:
+    radial-gradient(60rem 30rem at 10% -10%, color-mix(in oklab, var(--brand) calc(var(--glow) * 100%), transparent), transparent 70%),
+    radial-gradient(50rem 30rem at 100% 0%, color-mix(in oklab, var(--accent) calc(var(--glow) * 70%), transparent), transparent 70%),
+    linear-gradient(to right, color-mix(in oklab, var(--line) 55%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--line) 55%, transparent) 1px, transparent 1px);
+  background-size: auto, auto, 44px 44px, 44px 44px;
+}
+
+.glass {
+  background: color-mix(in oklab, var(--bg-elev) 78%, transparent);
+  backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid var(--line);
+}
+
+.text-gradient {
+  background: linear-gradient(100deg, var(--brand), var(--accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ring-brand { box-shadow: 0 0 0 1px color-mix(in oklab, var(--brand) 40%, transparent), 0 20px 60px -20px color-mix(in oklab, var(--brand) 60%, transparent); }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .fade-up { animation: fadeUp .5s ease both; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+}
+
+.skip-link { position: absolute; left: -999px; top: 8px; }
+.skip-link:focus { left: 8px; z-index: 100; background: var(--bg-elev); padding: 8px 12px; border-radius: 8px; }
+
+dialog::backdrop { background: rgb(0 0 0 / .55); backdrop-filter: blur(3px); }
