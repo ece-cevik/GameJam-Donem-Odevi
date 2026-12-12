@@ -100,4 +100,4 @@ export function parseEventConfig(raw: unknown): EventConfig {
 
 export const faqSchema = z.array(z.object({ q: z.string().min(1).max(200), a: z.string().min(1).max(2000) })).max(50);
 
-export const FONT_CHOICES = ["Space Grotesk", "Inter", "Outfit", "JetBrains Mono", "Sora"] as const;
+export const FONT_CHOICES = ["Space Grotesk", "Inter", "Outfit", "JetBrains Mono", "Sora", "Pixelify Sans"] as const;

@@ -21,7 +21,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html lang="tr" className={`dark ${fontVars}`} suppressHydrationWarning>
       <head>
         {/* Tema tercihini boyamadan önce uygula (nonce'lu, CSP uyumlu) */}
-        <script nonce={nonce} dangerouslySetInnerHTML={{ __html: `try{var t=localStorage.getItem("theme");if(t==="light")document.documentElement.classList.remove("dark")}catch(e){}` }} />
+        <script nonce={nonce} dangerouslySetInnerHTML={{ __html: `try{var t=localStorage.getItem("theme");if(t==="light"||(!t&&matchMedia("(prefers-color-scheme: light)").matches))document.documentElement.classList.remove("dark")}catch(e){}` }} />
       </head>
       <body className="min-h-dvh bg-grid font-sans">
         <a href="#main" className="skip-link">İçeriğe geç</a>

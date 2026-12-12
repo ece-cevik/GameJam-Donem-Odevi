@@ -105,7 +105,7 @@ export async function renderCertificatePdf(certId: string) {
   const bold = await pdf.embedFont(await readFile(path.join(dir, "DejaVuSans-Bold.ttf")), { subset: true });
   const page = pdf.addPage([842, 595]);
   const hex = (h: string) => rgb(parseInt(h.slice(1, 3), 16) / 255, parseInt(h.slice(3, 5), 16) / 255, parseInt(h.slice(5, 7), 16) / 255);
-  const primary = hex(c.event.activeTheme?.primaryColor ?? "#7c3aed");
+  const primary = hex(c.event.activeTheme?.primaryColor ?? "#1f6feb");
   page.drawRectangle({ x: 20, y: 20, width: 802, height: 555, borderColor: primary, borderWidth: 3 });
   page.drawRectangle({ x: 20, y: 535, width: 802, height: 40, color: primary });
   page.drawText(`${c.event.name} · ${c.event.year}`, { x: 40, y: 549, size: 14, font: bold, color: rgb(1, 1, 1) });

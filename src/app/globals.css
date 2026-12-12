@@ -4,12 +4,12 @@
 
 /* Tasarım belirteçleri: açık/koyu tema + etkinliğe özel renkler (--brand, --accent) */
 :root {
-  --bg: #f6f6fb;
+  --bg: #f3f7ff;
   --bg-elev: #ffffff;
-  --fg: #12121a;
-  --muted: #5d5d73;
-  --line: #e3e3ee;
-  --brand: #7c3aed;
+  --fg: #0a1428;
+  --muted: #4f5d78;
+  --line: #d9e3f5;
+  --brand: #1f6feb;
   --accent: #0891b2;
   --danger: #dc2626;
   --ok: #059669;
@@ -17,12 +17,12 @@
   --glow: 0.18;
 }
 .dark {
-  --bg: #07070d;
-  --bg-elev: #11111b;
-  --fg: #ececf4;
-  --muted: #9a9ab3;
-  --line: #23233a;
-  --brand: #8b5cf6;
+  --bg: #050b18;
+  --bg-elev: #0b1529;
+  --fg: #e7eefc;
+  --muted: #93a3c3;
+  --line: #1a2945;
+  --brand: #3d8bff;
   --accent: #22d3ee;
   --glow: 0.35;
 }
@@ -40,6 +40,7 @@
   --color-warn: var(--warn);
   --font-sans: var(--font-event, var(--font-space)), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --font-pixel: var(--font-pixelify), var(--font-jetbrains), monospace;
 }
 
 html { color-scheme: light; }
@@ -87,3 +88,20 @@ body {
 .skip-link:focus { left: 8px; z-index: 100; background: var(--bg-elev); padding: 8px 12px; border-radius: 8px; }
 
 dialog::backdrop { background: rgb(0 0 0 / .55); backdrop-filter: blur(3px); }
+
+/* ───────── Piksel süslemeler ───────── */
+.pixelated { image-rendering: pixelated; }
+.pixel-box {
+  /* Basamaklı (piksel) köşeli kutu */
+  border: 0;
+  box-shadow:
+    0 -4px 0 0 var(--line), 0 4px 0 0 var(--line), -4px 0 0 0 var(--line), 4px 0 0 0 var(--line);
+}
+.pixel-kicker { font-family: var(--font-pixel); letter-spacing: .06em; }
+@media (prefers-reduced-motion: no-preference) {
+  .pixel-float { animation: pixelFloat 3.2s steps(4) infinite; }
+  .pixel-float-slow { animation: pixelFloat 4.8s steps(4) infinite; }
+  .pixel-blink { animation: pixelBlink 1.1s steps(1) infinite; }
+  @keyframes pixelFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  @keyframes pixelBlink { 50% { opacity: 0; } }
+}

@@ -67,7 +67,7 @@ const DEMO_JS = `const c=document.getElementById("c"),x=c.getContext("2d");let p
 addEventListener("keydown",e=>{if(e.code==="Space"){if(over){obs=[];score=0;over=false}p.vy=-7}});addEventListener("pointerdown",()=>{if(over){obs=[];score=0;over=false}p.vy=-7});
 function loop(){t++;x.fillStyle="#0b0b14";x.fillRect(0,0,800,450);if(!over){p.vy+=.35;p.y+=p.vy;if(t%90===0){const g=140+Math.random()*120;obs.push({x:800,g})}obs.forEach(o=>o.x-=4);obs=obs.filter(o=>o.x>-60);
 for(const o of obs){if(p.x+14>o.x&&p.x-14<o.x+50&&(p.y-14<o.g-70||p.y+14>o.g+70))over=true;if(o.x===96)score++}if(p.y>450||p.y<0)over=true}
-x.fillStyle="#8b5cf6";obs.forEach(o=>{x.fillRect(o.x,0,50,o.g-70);x.fillRect(o.x,o.g+70,50,450)});x.fillStyle="#22d3ee";x.beginPath();x.arc(p.x,p.y,14,0,7);x.fill();
+x.fillStyle="#2f6bff";obs.forEach(o=>{x.fillRect(o.x,0,50,o.g-70);x.fillRect(o.x,o.g+70,50,450)});x.fillStyle="#22d3ee";x.beginPath();x.arc(p.x,p.y,14,0,7);x.fill();
 x.fillStyle="#fff";x.font="20px sans-serif";x.fillText("Skor: "+score,20,30);if(over)x.fillText("Oyun bitti – boşluk/tıkla ile yeniden",220,225);requestAnimationFrame(loop)}loop();`;
 
 async function main() {
@@ -102,10 +102,10 @@ async function main() {
 
   type Spec = { slug: string; name: string; year: number; status: "PUBLISHED" | "ARCHIVED"; base: number; theme: [string, string, string, string]; jamTheme: string; stage: "APPLICATION" | "JAM" | "DONE" };
   const specs: Spec[] = [
-    { slug: "game-jam-2025", name: "BAÜN Game Jam 2025", year: 2025, status: "ARCHIVED", base: -420, theme: ["#f97316", "#facc15", "#1c1008", "Outfit"], jamTheme: "Zaman Döngüsü", stage: "DONE" },
-    { slug: "game-jam-2026-bahar", name: "BAÜN Game Jam 2026 Bahar", year: 2026, status: "PUBLISHED", base: -200, theme: ["#10b981", "#38bdf8", "#04140f", "Sora"], jamTheme: "Küçük Ama Güçlü", stage: "DONE" },
-    { slug: "game-jam-2026-guz", name: "BAÜN Oyun Geliştirme Kampı ve Game Jam 2026 Güz", year: 2026, status: "PUBLISHED", base: -30, theme: ["#8b5cf6", "#22d3ee", "#0b0b14", "Space Grotesk"], jamTheme: "Kayıp Sinyal", stage: "JAM" },
-    { slug: "game-jam-2027", name: "BAÜN Game Jam 2027 Bahar", year: 2027, status: "PUBLISHED", base: 0, theme: ["#ec4899", "#a78bfa", "#14060f", "Inter"], jamTheme: "Henüz belirlenmedi", stage: "APPLICATION" },
+    { slug: "game-jam-2025", name: "BAÜN Game Jam 2025", year: 2025, status: "ARCHIVED", base: -420, theme: ["#1d4ed8", "#38bdf8", "#050b18", "Outfit"], jamTheme: "Zaman Döngüsü", stage: "DONE" },
+    { slug: "game-jam-2026-bahar", name: "BAÜN Game Jam 2026 Bahar", year: 2026, status: "PUBLISHED", base: -200, theme: ["#0284c7", "#22d3ee", "#04121c", "Sora"], jamTheme: "Küçük Ama Güçlü", stage: "DONE" },
+    { slug: "game-jam-2026-guz", name: "BAÜN Oyun Geliştirme Kampı ve Game Jam 2026 Güz", year: 2026, status: "PUBLISHED", base: -30, theme: ["#2f6bff", "#22d3ee", "#050b18", "Space Grotesk"], jamTheme: "Kayıp Sinyal", stage: "JAM" },
+    { slug: "game-jam-2027", name: "BAÜN Game Jam 2027 Bahar", year: 2027, status: "PUBLISHED", base: 0, theme: ["#1f6feb", "#38bdf8", "#050b18", "Space Grotesk"], jamTheme: "Henüz belirlenmedi", stage: "APPLICATION" },
   ];
 
   for (const sp of specs) {
