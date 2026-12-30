@@ -6,7 +6,7 @@ import { Countdown } from "@/components/client";
 import { themeStyle } from "@/components/event-theme";
 import { PixelRunner } from "@/components/pixel-runner";
 import { PixelSprite } from "@/components/pixel";
-import { PixelScene } from "@/components/pixel-scene";
+import { SpaceHero } from "@/components/space-hero";
 import { WorldMap, type MapNode } from "@/components/world-map";
 import { CharacterSelect } from "@/components/character-select";
 import { faqSchema } from "@/lib/event-config";
@@ -71,43 +71,40 @@ export default async function Home() {
 
   return (
     <div className="space-y-20">
-      {/* ───── Kahraman ───── */}
-      <section className="glass relative -mx-1 overflow-hidden px-6 pb-[170px] pt-10 md:px-12 md:pb-[220px] md:pt-14 fade-up" style={featured ? themeStyle(featured.activeTheme) : undefined}>
-        <PixelScene />
-        <div className="relative grid items-center gap-10 md:grid-cols-[1.3fr_1fr]">
-          <div>
-            <p className="font-pixel text-sm text-accent">
+      {/* ───── Açılış: boyanabilir uzay ───── */}
+      <SpaceHero>
+        <div className="grid items-center gap-10 md:grid-cols-[1.3fr_1fr]">
+          <div className="max-w-2xl">
+            <p className="font-pixel text-sm text-[#38bdf8]">
               PLAYER 1 · {phase ? PHASE_LABEL[phase].toLocaleUpperCase("tr") : "HAZIR"}<span className="pixel-blink">_</span>
             </p>
-            <h1 className="mt-3 font-pixel text-5xl leading-[1.05] tracking-wide md:text-7xl">
+            <h1 className="mt-3 font-pixel text-5xl leading-[1.05] tracking-wide drop-shadow-[3px_3px_0_#000] md:text-7xl">
               Oyununu yap,
               <br />
-              <span className="text-brand">seviyeyi geç.</span>
+              <span className="bg-gradient-to-r from-[#a78bfa] via-[#818cf8] to-[#38bdf8] bg-clip-text text-transparent">yörüngeye çık.</span>
             </h1>
-            <p className="mt-5 max-w-xl text-base text-muted md:text-lg">
+            <p className="mt-5 max-w-xl text-base text-[#cfc9ef] drop-shadow-[2px_2px_0_#000] md:text-lg">
               {(featured && shortText(featured.description)) ?? "Balıkesir Üniversitesi Teknokent'te eğitim kampı, 48 saatlik Game Jam ve Demo Day."}
             </p>
             {featured && (
-              <div className="mt-5 flex flex-wrap gap-4 font-pixel text-sm text-muted">
+              <div className="mt-5 flex flex-wrap gap-4 font-pixel text-sm text-[#a39cc7]">
                 <span className="flex items-center gap-1.5"><MapPin className="size-4" />{featured.location}</span>
                 <span className="flex items-center gap-1.5"><CalendarDays className="size-4" />{fmtDate(featured.trainingStart)} – {fmtDate(featured.jamEnd)}</span>
               </div>
             )}
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="pointer-events-auto mt-8 flex flex-wrap gap-3">
               {featured && phase === "APPLICATION" && (
-                <ButtonLink href={`/basvuru/${featured.slug}`} className="h-12 px-6 text-base">
-                  ▶ PRESS START: Başvur
-                </ButtonLink>
+                <ButtonLink href={`/basvuru/${featured.slug}`} className="h-12 px-6 text-base">▶ PRESS START: Başvur</ButtonLink>
               )}
-              {featured && <ButtonLink href={`/etkinlik/${featured.slug}`} variant="secondary" className="h-12 px-6 text-base">{featured.name}</ButtonLink>}
+              {featured && <ButtonLink href={`/etkinlik/${featured.slug}`} className="h-12 px-6 text-base">{featured.name}</ButtonLink>}
               <ButtonLink href="#bonus" variant="secondary" className="h-12 px-6 text-base">Mini oyunu oyna</ButtonLink>
             </div>
           </div>
-          <div className="flex flex-col items-start gap-6 md:items-end">
+          <div className="dark pointer-events-auto flex flex-col items-start gap-6 md:items-end md:pr-20">
             {nextMilestone && <Countdown to={nextMilestone[0].toISOString()} label={nextMilestone[1]} />}
           </div>
         </div>
-      </section>
+      </SpaceHero>
 
       {/* ───── Skor tablosu ───── */}
       <section aria-label="Rakamlarla Game Jam" className="grid grid-cols-2 gap-3 md:grid-cols-4">

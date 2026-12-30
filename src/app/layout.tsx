@@ -25,7 +25,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         {/* Tema tercihini boyamadan önce uygula (nonce'lu, CSP uyumlu) */}
         <script nonce={nonce} dangerouslySetInnerHTML={{ __html: `try{var t=localStorage.getItem("theme");if(t==="light"||(!t&&matchMedia("(prefers-color-scheme: light)").matches))document.documentElement.classList.remove("dark")}catch(e){}` }} />
       </head>
-      <body className="min-h-dvh bg-grid font-sans">
+      <body className="min-h-dvh overflow-x-clip bg-grid font-sans">
         <a href="#main" className="skip-link">İçeriğe geç</a>
         <header className="sticky top-0 z-40 border-b border-line/70 glass">
           <nav aria-label="Ana menü" className="mx-auto flex h-14 max-w-7xl items-center gap-1 px-4">
@@ -63,14 +63,14 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <main id="main" className="mx-auto max-w-7xl px-4 py-8">{children}</main>
         <footer className="mt-10">
           <div aria-hidden className="relative mx-auto flex max-w-7xl items-end justify-between px-6">
-            <PixelSprite name="tree" size={4} />
-            <PixelSprite name="joy" size={4} className="pixel-float" />
-            <PixelSprite name="tree" size={3} />
+            <PixelSprite name="planet" size={4} className="pixel-float-slow" />
+            <PixelSprite name="nova" size={3} className="pixel-float" />
+            <PixelSprite name="star" size={3} className="px-twinkle" />
           </div>
           <div className="px-ground" aria-hidden />
-          <div className="bg-[#451a03] py-6 text-center font-pixel text-xs text-amber-100/80">
+          <div className="bg-[#2a2350] py-6 text-center font-pixel text-xs text-violet-100/80">
             Balıkesir Üniversitesi · Bilgisayar Mühendisliği · Oyun Geliştirme Kampı ve Game Jam
-            <div className="mt-1 text-amber-100/50">© {new Date().getFullYear()} · Tüm veriler sentetiktir · KVKK kapsamında yalnızca organizasyon amacıyla işlenir</div>
+            <div className="mt-1 text-violet-100/50">© {new Date().getFullYear()} · Tüm veriler sentetiktir · KVKK kapsamında yalnızca organizasyon amacıyla işlenir</div>
           </div>
         </footer>
       </body>

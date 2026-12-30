@@ -102,10 +102,10 @@ async function main() {
 
   type Spec = { slug: string; name: string; year: number; status: "PUBLISHED" | "ARCHIVED"; base: number; theme: [string, string, string, string]; jamTheme: string; stage: "APPLICATION" | "JAM" | "DONE" };
   const specs: Spec[] = [
-    { slug: "game-jam-2025", name: "BAÜN Game Jam 2025", year: 2025, status: "ARCHIVED", base: -420, theme: ["#1d4ed8", "#38bdf8", "#050b18", "Outfit"], jamTheme: "Zaman Döngüsü", stage: "DONE" },
-    { slug: "game-jam-2026-bahar", name: "BAÜN Game Jam 2026 Bahar", year: 2026, status: "PUBLISHED", base: -200, theme: ["#0284c7", "#22d3ee", "#04121c", "Sora"], jamTheme: "Küçük Ama Güçlü", stage: "DONE" },
-    { slug: "game-jam-2026-guz", name: "BAÜN Oyun Geliştirme Kampı ve Game Jam 2026 Güz", year: 2026, status: "PUBLISHED", base: -30, theme: ["#2f6bff", "#22d3ee", "#050b18", "Space Grotesk"], jamTheme: "Kayıp Sinyal", stage: "JAM" },
-    { slug: "game-jam-2027", name: "BAÜN Game Jam 2027 Bahar", year: 2027, status: "PUBLISHED", base: 0, theme: ["#1f6feb", "#38bdf8", "#050b18", "Space Grotesk"], jamTheme: "Henüz belirlenmedi", stage: "APPLICATION" },
+    { slug: "game-jam-2025", name: "BAÜN Game Jam 2025", year: 2025, status: "ARCHIVED", base: -420, theme: ["#7c3aed", "#38bdf8", "#070514", "Outfit"], jamTheme: "Zaman Döngüsü", stage: "DONE" },
+    { slug: "game-jam-2026-bahar", name: "BAÜN Game Jam 2026 Bahar", year: 2026, status: "PUBLISHED", base: -200, theme: ["#4f46e5", "#22d3ee", "#070514", "Sora"], jamTheme: "Küçük Ama Güçlü", stage: "DONE" },
+    { slug: "game-jam-2026-guz", name: "BAÜN Oyun Geliştirme Kampı ve Game Jam 2026 Güz", year: 2026, status: "PUBLISHED", base: -30, theme: ["#6d4aff", "#38bdf8", "#070514", "Space Grotesk"], jamTheme: "Kayıp Sinyal", stage: "JAM" },
+    { slug: "game-jam-2027", name: "BAÜN Game Jam 2027 Bahar", year: 2027, status: "PUBLISHED", base: 0, theme: ["#8b5cf6", "#60a5fa", "#070514", "Space Grotesk"], jamTheme: "Henüz belirlenmedi", stage: "APPLICATION" },
   ];
 
   for (const sp of specs) {

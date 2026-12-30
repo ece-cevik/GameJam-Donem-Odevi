@@ -19,6 +19,10 @@ export const PIXEL_COLORS: Record<string, string> = {
   g: "#16a34a",
   e: "#94a3b8",
   c: "#e2e8f0",
+  n: "#2dd4bf",
+  N: "#0f766e",
+  p: "#f0abfc",
+  d: "#1e1b4b",
 };
 
 export const SPRITES = {
@@ -38,6 +42,8 @@ export const SPRITES = {
   moon: ["...cccc...", "..ccc.....", ".ccc......", ".ccc......", "cccc......", "cccc......", ".ccc......", ".cccc.....", "..ccccc...", "...cccc..."],
   tree: ["...gggg...", ".gggggggg.", "gggggggggg", "gggggggggg", ".gggggggg.", "..gggggg..", "....oo....", "....oo....", "....oo...."],
   cartridge: ["bbbbbbbbbbbb", "bkkkkkkkkkkb", "bkwwwwwwwwkb", "bkwwwwwwwwkb", "bkwwwwwwwwkb", "bkkkkkkkkkkb", "bbbbbbbbbbbb", "beebeebeebeb", "bbbbbbbbbbbb"],
+  nova: ["...p.........p..", "...n.........n..", "....n.......n...", ".....nnnnnnn....", "...nnnnnnnnnnn..", "..nnnwwwwwwwnnn.", ".nnnwwwwwwwwwnnn", ".nnwwwwwddwwwwnn", ".nnwwwwwddwwwwnn", ".nnnwwwwwwwwwnnn", "..nnnwwwwwwwnnee", "n.nnnnnnnnnnnnee", "nnnnNNnnnnnNNnee", "...nnnnnnnnnn.o.", "...NN..NN..NN...", "..nnn.nnnn.nnn.."],
+  planet: ["...bbbb...", ".bbbbbbbb.", "bbabbbbbbb", "yyyyyyyyyy", "bbbbbbabbb", ".bbbbbbbb.", "...bbbb..."],
   trophy: ["yyyyyyyyyy", "yyyyyyyyyy", ".yyyyyyyy.", ".yyywyyyy.", "..yyyyyy..", "...yyyy...", "....yy....", "...oooo...", "..oooooo.."],
 } as const;
 

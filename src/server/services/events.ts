@@ -67,9 +67,9 @@ export async function createEvent(p: Principal, input: unknown, copyFromId?: str
       data: {
         eventId: ev.id,
         version: 1,
-        primaryColor: t?.primaryColor ?? "#1f6feb",
+        primaryColor: t?.primaryColor ?? "#6d4aff",
         accentColor: t?.accentColor ?? "#22d3ee",
-        bgColor: t?.bgColor ?? "#050b18",
+        bgColor: t?.bgColor ?? "#070514",
         fontFamily: t?.fontFamily ?? "Space Grotesk",
         layout: t?.layout ?? "HERO_LEFT",
       },
