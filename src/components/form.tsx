@@ -48,9 +48,9 @@ export function Submit({ children, variant = "primary", className, name, value }
       disabled={pending}
       aria-busy={pending}
       className={cx(
-        "inline-flex h-10 items-center justify-center gap-2 rounded-none px-4 text-sm font-medium transition disabled:opacity-60",
-        variant === "primary" && "bg-brand text-white shadow-[0_8px_30px_-10px_var(--brand)] hover:brightness-110",
-        variant === "secondary" && "glass hover:border-brand/60",
+        "px-btn inline-flex h-10 items-center justify-center gap-2 px-4 text-sm disabled:opacity-60",
+        variant === "primary" && "bg-brand text-white hover:brightness-110",
+        variant === "secondary" && "bg-elev text-fg hover:bg-brand/10",
         variant === "danger" && "bg-danger text-white",
         className,
       )}
@@ -114,7 +114,7 @@ export function ConfirmButton({ children, message, variant = "danger", className
   const [open, setOpen] = useState(false);
   return (
     <>
-      <button type="button" onClick={() => { ref.current?.showModal(); setOpen(true); }} className={cx("inline-flex h-8 items-center gap-1 rounded-none px-3 text-sm font-medium", variant === "danger" ? "bg-danger/10 text-danger hover:bg-danger/20" : variant === "primary" ? "bg-brand text-white" : "glass", className)}>
+      <button type="button" onClick={() => { ref.current?.showModal(); setOpen(true); }} className={cx("px-btn inline-flex h-8 items-center gap-1 px-3 text-sm", variant === "danger" ? "bg-danger/10 text-danger hover:bg-danger/20" : variant === "primary" ? "bg-brand text-white" : "bg-elev", className)}>
         {children}
       </button>
       <button ref={btnRef} type="submit" hidden />
