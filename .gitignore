@@ -51,3 +51,4 @@ next-env.d.ts
 
 # canlı ortam gizli bilgileri
 /deploy/.env
+/dist

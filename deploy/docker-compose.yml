@@ -47,7 +47,7 @@ services:
     build: ..
     image: gamejam-app:latest
     init: true
-    command: ["npm", "run", "worker"]
+    command: ["node", "dist/worker.mjs"]
     restart: unless-stopped
     env_file: .env
     environment: *appenv

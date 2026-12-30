@@ -47,7 +47,7 @@ services:
   worker:
     image: gamejam-app:latest
     init: true
-    command: ["npm", "run", "worker"]
+    command: ["node", "dist/worker.mjs"]
     environment: *env
     volumes:
       - storage:/data/storage
