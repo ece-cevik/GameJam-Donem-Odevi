@@ -14,7 +14,7 @@ export default async function Results({ params }: { params: Promise<{ eid: strin
   return (
     <div className="space-y-6">
       <PageHeader title="Sonuçlar ve ödüller" subtitle={`Sonuçlar ${fmtDateTime(event.resultsAt)} tarihinde herkese açılır. Eşitlikte: en yüksek ağırlıklı kriter ortalaması → onaylı jüri sayısı → daha erken teslim.`}
-        actions={<><a href={`/api/disa-aktar/${eid}/results?format=xlsx`} className="inline-flex h-10 items-center rounded-xl px-4 text-sm glass">Excel</a></>} />
+        actions={<><a href={`/api/disa-aktar/${eid}/results?format=xlsx`} className="inline-flex h-10 items-center rounded-none px-4 text-sm glass">Excel</a></>} />
       <Card title="Nihai puan sıralaması">
         <Table head={["#", "Takım", "Oyun", "Jüri puanı", "Değerlendirme", "Halk oyu"]} empty={!results.length}>
           {results.map((r, i) => <tr key={r.game.id}><Td className="font-semibold">{i + 1}</Td><Td>{r.game.team.name}</Td><Td>{r.game.finalVersion?.title}</Td><Td className="tabular-nums font-medium">{r.score.toFixed(2)}</Td><Td>{r.evalCount}</Td><Td>{r.votes}</Td></tr>)}
@@ -25,7 +25,7 @@ export default async function Results({ params }: { params: Promise<{ eid: strin
         <Card title="Ödül kategorileri">
           <ul className="space-y-3">
             {cats.map((c) => (
-              <li key={c.id} className="rounded-xl border border-line p-3 text-sm">
+              <li key={c.id} className="rounded-none border border-line p-3 text-sm">
                 <div className="flex justify-between"><b>{c.name}</b><Badge>{KIND[c.kind]}</Badge></div>
                 {c.prize && <div className="text-xs text-muted">Ödül: {c.prize}</div>}
                 <ul className="mt-2">{c.awards.map((a) => <li key={a.id}>{c.kind === "JURY_RANK" && `${a.rank}. `}{a.game.team.name} – {a.game.finalVersion?.title}</li>)}</ul>

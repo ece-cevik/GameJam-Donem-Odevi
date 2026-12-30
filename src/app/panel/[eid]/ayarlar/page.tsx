@@ -23,7 +23,7 @@ export default async function Settings({ params }: { params: Promise<{ eid: stri
     <div className="space-y-6">
       <PageHeader title="Etkinlik ayarları" subtitle="Tüm kurallar, tarihler, kontenjanlar ve görsel tema buradan yönetilir; kaynak kodunda sabit değer yoktur."
         actions={<>
-          <Link href={`/etkinlik/${ev.slug}`} className="inline-flex h-10 items-center rounded-xl px-4 text-sm glass">Ön izle</Link>
+          <Link href={`/etkinlik/${ev.slug}`} className="inline-flex h-10 items-center rounded-none px-4 text-sm glass">Ön izle</Link>
           {(["DRAFT", "PUBLISHED", "ARCHIVED"] as const).filter((x) => x !== ev.status).map((st) => (
             <ActionForm key={st} action={setStatusAction} className="space-y-0"><input type="hidden" name="eventId" value={eid} /><input type="hidden" name="status" value={st} />
               {st === "ARCHIVED" ? <ConfirmButton message="Arşivlenen etkinlik değiştirilemez hale gelir.">Arşivle</ConfirmButton> : <Submit variant={st === "PUBLISHED" ? "primary" : "secondary"}>{st === "PUBLISHED" ? "Yayınla" : "Taslağa al"}</Submit>}
@@ -111,9 +111,9 @@ export default async function Settings({ params }: { params: Promise<{ eid: stri
         </ActionForm>
         <div className="mt-6 grid gap-3 md:grid-cols-3">
           {themes.map((t) => (
-            <div key={t.id} className="rounded-xl border border-line p-3">
+            <div key={t.id} className="rounded-none border border-line p-3">
               <div className="flex items-center justify-between"><span className="text-sm font-medium">Sürüm {t.version}</span>{t.id === ev.activeThemeId && <Badge tone="ok">Aktif</Badge>}</div>
-              <div className="mt-2 flex gap-1">{[t.primaryColor, t.accentColor, t.bgColor].map((c) => <span key={c} className="size-6 rounded-md border border-line" style={{ background: /^#[0-9a-f]{6}$/i.test(c) ? c : undefined }} />)}</div>
+              <div className="mt-2 flex gap-1">{[t.primaryColor, t.accentColor, t.bgColor].map((c) => <span key={c} className="size-6 rounded-none border border-line" style={{ background: /^#[0-9a-f]{6}$/i.test(c) ? c : undefined }} />)}</div>
               <div className="mt-1 text-xs text-muted">{t.fontFamily} · {t.layout} · {fmtDateTime(t.createdAt)}</div>
               {t.logoFileId && <img src={fileUrl(t.logoFileId)!} alt="" className="mt-2 h-8" />}
               <div className="mt-2 flex gap-2">

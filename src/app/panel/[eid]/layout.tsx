@@ -44,18 +44,18 @@ export default async function PanelLayout({ children, params }: { children: Reac
   return (
     <div style={themeStyle(event.activeTheme)} className="grid gap-6 font-sans lg:grid-cols-[230px_1fr]">
       <aside className="lg:sticky lg:top-20 lg:self-start">
-        <div className="glass mb-3 rounded-2xl p-4">
+        <div className="glass mb-3 rounded-none p-4">
           <Link href={`/etkinlik/${event.slug}`} className="text-sm font-semibold hover:text-brand">{event.name}</Link>
           <div className="mt-2 flex flex-wrap gap-1"><Badge tone="brand">{PHASE_LABEL[eventPhase(event)]}</Badge>{[...roles].map((r) => <Badge key={r}>{ROLE_LABEL[r]}</Badge>)}</div>
         </div>
-        <nav aria-label="Panel menüsü" className="glass rounded-2xl p-2">
+        <nav aria-label="Panel menüsü" className="glass rounded-none p-2">
           {groups.map((g) => {
             const items = g.items.filter((i) => i.show);
             if (!items.length) return null;
             return (
               <div key={g.title} className="mb-2 last:mb-0">
                 <div className="px-3 py-1 text-[11px] uppercase tracking-wider text-muted">{g.title}</div>
-                {items.map((i) => <Link key={i.href} href={i.href} className="block rounded-lg px-3 py-1.5 text-sm hover:bg-brand/10 hover:text-brand">{i.label}</Link>)}
+                {items.map((i) => <Link key={i.href} href={i.href} className="block rounded-none px-3 py-1.5 text-sm hover:bg-brand/10 hover:text-brand">{i.label}</Link>)}
               </div>
             );
           })}

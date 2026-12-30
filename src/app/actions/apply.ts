@@ -5,6 +5,7 @@ import * as apps from "@/server/services/applications";
 import { requireUser } from "@/server/auth/authz";
 import { toActionError, type ActionResult } from "@/server/errors";
 import { revalidatePath } from "next/cache";
+import { assertNotDemo } from "@/server/demo";
 
 const FIELDS = ["fullName", "studentNo", "phone", "departmentId", "classYear", "gpa", "category", "github", "portfolio", "experience", "tools", "motivation"];
 
@@ -12,6 +13,7 @@ export async function submitApplicationAction(_: ActionResult | null, fd: FormDa
   try {
     // Başvuru sahibi parolasız hesapla gelir; mustChangePassword kontrolü gerekmez
     const a = await requireUser();
+    assertNotDemo(a);
     const existed = s(fd, "existing") === "1";
     await apps.submitApplication(a.id, s(fd, "eventId"), obj(fd, FIELDS), getFileFromForm(fd, "transcript"), prefixed(fd, "extra."));
     revalidatePath("/basvuru", "layout");

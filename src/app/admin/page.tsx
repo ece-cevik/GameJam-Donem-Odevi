@@ -45,7 +45,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
         </details>
       </Card>
       <Card title="Kullanıcılar">
-        <form className="mb-3 flex gap-2" role="search"><input name="q" defaultValue={q} placeholder="Ad veya e-posta" aria-label="Kullanıcı ara" className={`${inputCls} max-w-xs`} /><button className="h-10 rounded-xl px-4 text-sm glass">Ara</button></form>
+        <form className="mb-3 flex gap-2" role="search"><input name="q" defaultValue={q} placeholder="Ad veya e-posta" aria-label="Kullanıcı ara" className={`${inputCls} max-w-xs`} /><button className="h-10 rounded-none px-4 text-sm glass">Ara</button></form>
         <Table head={["Ad", "E-posta", "Roller", "Durum", ""]}>
           {users.map((u) => (
             <tr key={u.id}><Td>{u.name} {u.isSystemAdmin && <Badge tone="brand">Admin</Badge>}</Td><Td className="text-muted">{u.email}</Td><Td className="text-xs">{[...new Set(u.eventRoles.map((r) => r.role))].join(", ") || "—"}</Td><Td>{u.isActive ? <Badge tone="ok">Aktif</Badge> : <Badge tone="danger">Pasif</Badge>}</Td>
@@ -67,7 +67,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
           {Object.entries(DEFAULT_TEMPLATES).map(([key, def]) => {
             const t = templates.find((x) => x.key === key);
             return (
-              <ActionForm key={key} action={emailTemplateAction} className="rounded-xl border border-line p-3">
+              <ActionForm key={key} action={emailTemplateAction} className="rounded-none border border-line p-3">
                 <input type="hidden" name="key" value={key} />
                 <div className="text-sm font-semibold">{key} <span className="text-xs font-normal text-muted">{def.vars.map((v) => `{{${v}}}`).join(" ")}</span></div>
                 <Field name="subject" label="Konu" required defaultValue={t?.subject ?? def.subject} />

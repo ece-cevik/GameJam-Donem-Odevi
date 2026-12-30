@@ -59,10 +59,10 @@ export default async function EventPage({ params, searchParams }: { params: Prom
 
   return (
     <div style={themeStyle(theme)} className="space-y-10 font-sans">
-      {(ev.status === "DRAFT" || sp.tema) && <div className="rounded-xl border border-warn/40 bg-warn/10 p-3 text-sm text-warn">Yayın ön izlemesi – bu sayfa yalnızca organizatörlere görünür{sp.tema ? ` (tema v${theme?.version})` : ""}.</div>}
-      {ev.status === "ARCHIVED" && <div className="rounded-xl border border-line p-3 text-sm text-muted">📦 Arşiv sayfası – bu etkinlik tamamlandı. Görsel tema etkinlik dönemindeki haliyle korunur.</div>}
+      {(ev.status === "DRAFT" || sp.tema) && <div className="rounded-none border border-warn/40 bg-warn/10 p-3 text-sm text-warn">Yayın ön izlemesi – bu sayfa yalnızca organizatörlere görünür{sp.tema ? ` (tema v${theme?.version})` : ""}.</div>}
+      {ev.status === "ARCHIVED" && <div className="rounded-none border border-line p-3 text-sm text-muted">📦 Arşiv sayfası – bu etkinlik tamamlandı. Görsel tema etkinlik dönemindeki haliyle korunur.</div>}
 
-      <section className={cx("relative overflow-hidden rounded-3xl border border-line p-8 md:p-12 ring-brand", layout === "CENTERED" && "text-center")} style={theme?.bgColor && /^#[0-9a-fA-F]{6}$/.test(theme.bgColor) ? { background: `linear-gradient(135deg, ${theme.bgColor}, transparent)` } : undefined}>
+      <section className={cx("relative overflow-hidden rounded-none border border-line p-8 md:p-12 ring-brand", layout === "CENTERED" && "text-center")} style={theme?.bgColor && /^#[0-9a-fA-F]{6}$/.test(theme.bgColor) ? { background: `linear-gradient(135deg, ${theme.bgColor}, transparent)` } : undefined}>
         {theme?.coverFileId && <img src={fileUrl(theme.coverFileId)!} alt="" className="absolute inset-0 -z-10 size-full object-cover opacity-25" />}
         <div className={cx("grid items-center gap-8", layout === "SPLIT" ? "md:grid-cols-2" : layout === "HERO_LEFT" ? "md:grid-cols-[1.4fr_1fr]" : "")}>
           <div className={cx(layout === "CENTERED" && "mx-auto max-w-3xl")}>
@@ -88,7 +88,7 @@ export default async function EventPage({ params, searchParams }: { params: Prom
           const done = now > b;
           const live = now >= a && now <= b;
           return (
-            <div key={label} className={cx("glass rounded-2xl p-4", live && "ring-brand")}>
+            <div key={label} className={cx("glass rounded-none p-4", live && "ring-brand")}>
               <div className="flex items-center justify-between text-xs text-muted"><span>{label}</span>{live ? <Badge tone="brand">Şimdi</Badge> : done ? <Badge tone="ok">Tamamlandı</Badge> : null}</div>
               <div className="mt-2 text-sm font-medium">{fmtDate(a)}{a.getTime() !== b.getTime() && ` – ${fmtDate(b)}`}</div>
             </div>
@@ -108,7 +108,7 @@ export default async function EventPage({ params, searchParams }: { params: Prom
         <Card title={<span className="flex items-center gap-2"><Trophy className="size-4 text-brand" />Sonuçlar</span>}>
           <div className="grid gap-3 md:grid-cols-3">
             {awards.map((a) => (
-              <Link key={a.id} href={`/oyunlar/${a.game.slug}`} className="rounded-xl border border-line p-4 hover:border-brand">
+              <Link key={a.id} href={`/oyunlar/${a.game.slug}`} className="rounded-none border border-line p-4 hover:border-brand">
                 <div className="text-xs text-muted">{a.category.name}{a.category.kind === "JURY_RANK" && ` · ${a.rank}.`}</div>
                 <div className="mt-1 font-semibold">{a.game.finalVersion?.title}</div>
                 <div className="text-sm text-muted">{a.game.team.name}{a.category.prize && a.rank === 1 ? ` · ${a.category.prize}` : ""}</div>
@@ -123,7 +123,7 @@ export default async function EventPage({ params, searchParams }: { params: Prom
           <h2 className="mb-4 text-xl font-semibold">Oyunlar</h2>
           <div className="grid gap-4 md:grid-cols-3">
             {games.map((g) => (
-              <Link key={g.id} href={`/oyunlar/${g.slug}`} className="group glass overflow-hidden rounded-2xl">
+              <Link key={g.id} href={`/oyunlar/${g.slug}`} className="group glass overflow-hidden rounded-none">
                 <div className="aspect-video bg-gradient-to-br from-brand/30 to-accent/20">{g.finalVersion?.coverFileId && <img src={fileUrl(g.finalVersion.coverFileId)!} alt="" className="size-full object-cover" loading="lazy" />}</div>
                 <div className="p-4"><div className="font-semibold group-hover:text-brand">{g.finalVersion?.title}</div><div className="text-sm text-muted">{g.team.name} · {g.finalVersion?.genre}</div></div>
               </Link>
@@ -160,7 +160,7 @@ export default async function EventPage({ params, searchParams }: { params: Prom
       {teams.length > 0 && (
         <Card title={`Takımlar (${teams.length}) · ${confirmed} katılımcı`}>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {teams.map((t) => <div key={t.id} className="rounded-xl border border-line p-3"><div className="font-medium">{t.name}</div><div className="mt-1 text-xs text-muted">{t.members.map((m) => m.user.name).join(" · ")}</div></div>)}
+            {teams.map((t) => <div key={t.id} className="rounded-none border border-line p-3"><div className="font-medium">{t.name}</div><div className="mt-1 text-xs text-muted">{t.members.map((m) => m.user.name).join(" · ")}</div></div>)}
           </div>
         </Card>
       )}
@@ -179,7 +179,7 @@ export default async function EventPage({ params, searchParams }: { params: Prom
       {posts.length > 0 && (
         <section>
           <div className="mb-4 flex items-center justify-between"><h2 className="text-xl font-semibold">Fotoğraflar</h2><Link href={`/duvar/${ev.slug}`} className="text-sm text-brand">Tümü →</Link></div>
-          <div className="grid grid-cols-2 gap-3 md:grid-cols-4">{posts.map((p) => <img key={p.id} src={fileUrl(p.fileId)!} alt={p.caption || "Etkinlik fotoğrafı"} loading="lazy" className="aspect-square w-full rounded-xl object-cover" />)}</div>
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-4">{posts.map((p) => <img key={p.id} src={fileUrl(p.fileId)!} alt={p.caption || "Etkinlik fotoğrafı"} loading="lazy" className="aspect-square w-full rounded-none object-cover" />)}</div>
         </section>
       )}
 

@@ -59,7 +59,7 @@ export default async function MyTeam({ params }: { params: Promise<{ eid: string
         {team.game && (
           <div className="mb-6">
             <div className="mb-2 text-sm">Kalıcı sayfa: <Link href={`/oyunlar/${team.game.slug}`} className="text-brand">/oyunlar/{team.game.slug}</Link> {team.game.publishedAt ? <Badge tone="ok">Yayında</Badge> : <Badge>Organizatör onayı bekliyor</Badge>}</div>
-            <ul className="divide-y divide-line rounded-xl border border-line text-sm">
+            <ul className="divide-y divide-line rounded-none border border-line text-sm">
               {team.game.versions.map((v) => (
                 <li key={v.id} className="flex flex-wrap items-center justify-between gap-2 p-3">
                   <span>v{v.versionNo} · {v.title} · {fmtDateTime(v.createdAt)} · {nameOf(v.submittedById)} {v.html5Entry && <Badge>HTML5</Badge>}</span>
@@ -109,7 +109,7 @@ export default async function MyTeam({ params }: { params: Promise<{ eid: string
                 <div className="mb-2 text-xs uppercase tracking-wider text-muted">{TASK[st]}</div>
                 <ul className="space-y-2">
                   {team.tasks.filter((t) => t.status === st).map((t) => (
-                    <li key={t.id} className="rounded-lg border border-line p-2 text-sm">
+                    <li key={t.id} className="rounded-none border border-line p-2 text-sm">
                       <div>{t.title}</div><div className="text-xs text-muted">{nameOf(t.assigneeId)}</div>
                       <ActionForm action={taskStatusAction} className="mt-1 flex gap-1 space-y-0"><input type="hidden" name="taskId" value={t.id} />
                         {(Object.keys(TASK) as (keyof typeof TASK)[]).filter((x) => x !== st).map((x) => <button key={x} name="status" value={x} className="rounded bg-fg/5 px-1.5 text-[11px] hover:bg-brand/20">→ {TASK[x]}</button>)}
@@ -153,7 +153,7 @@ export default async function MyTeam({ params }: { params: Promise<{ eid: string
             <Field name="body" label="Ayrıntı" as="textarea" required rows={2} />
             <Submit variant="secondary">Destek iste</Submit>
           </ActionForm>
-          <ul className="mt-4 space-y-2 text-sm">{team.support.map((s) => <li key={s.id} className="rounded-lg border border-line p-2"><div className="flex justify-between"><span className="font-medium">{s.title}</span><Badge tone={SUP[s.status][1]}>{SUP[s.status][0]}</Badge></div>{s.response && <p className="mt-1 text-muted">↳ {s.response}</p>}</li>)}</ul>
+          <ul className="mt-4 space-y-2 text-sm">{team.support.map((s) => <li key={s.id} className="rounded-none border border-line p-2"><div className="flex justify-between"><span className="font-medium">{s.title}</span><Badge tone={SUP[s.status][1]}>{SUP[s.status][0]}</Badge></div>{s.response && <p className="mt-1 text-muted">↳ {s.response}</p>}</li>)}</ul>
         </Card>
       </div>
     </div>

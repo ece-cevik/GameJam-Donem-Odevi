@@ -19,7 +19,7 @@ export default async function Wall({ params }: { params: Promise<{ slug: string 
       <h1 className="mb-6 text-4xl font-bold tracking-tight"><span className="text-gradient">#{ev.slug}</span> canlı duvar</h1>
       <div className="columns-1 gap-4 sm:columns-2 lg:columns-4">
         {posts.map((p) => (
-          <figure key={p.id} className="glass mb-4 break-inside-avoid overflow-hidden rounded-2xl">
+          <figure key={p.id} className="glass mb-4 break-inside-avoid overflow-hidden rounded-none">
             {p.fileId && <img src={fileUrl(p.fileId)!} alt={p.caption || "Paylaşım"} loading="lazy" className="w-full" />}
             {p.videoUrl && <a href={p.videoUrl} className="block p-4 text-brand" target="_blank" rel="noopener noreferrer nofollow">▶ Video</a>}
             <figcaption className="p-3 text-sm"><b>{p.author.name}</b> <span className="text-muted">{p.caption}</span><div className="mt-1 text-xs text-muted">❤ {p._count.likes} · 💬 {p._count.comments}</div></figcaption>

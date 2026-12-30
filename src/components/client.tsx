@@ -12,7 +12,7 @@ export function ThemeToggle() {
     <button
       type="button"
       aria-label={dark ? "Açık temaya geç" : "Koyu temaya geç"}
-      className="inline-flex size-9 items-center justify-center rounded-xl hover:bg-fg/5"
+      className="inline-flex size-9 items-center justify-center rounded-none hover:bg-fg/5"
       onClick={() => {
         const next = !document.documentElement.classList.contains("dark");
         document.documentElement.classList.toggle("dark", next);
@@ -43,12 +43,12 @@ export function Countdown({ to, label }: { to: string; label: string }) {
   ] as const;
   return (
     <div aria-label={label}>
-      <div className="mb-2 text-xs uppercase tracking-[.2em] text-muted">{label}</div>
+      <div className="mb-2 font-pixel text-xs uppercase tracking-[.2em] text-muted">{label}</div>
       <div className="flex gap-2" aria-live="off">
         {parts.map(([u, v]) => (
-          <div key={u} className="glass min-w-16 rounded-xl px-3 py-2 text-center">
-            <div className="font-mono text-2xl font-semibold tabular-nums">{now === null ? "--" : String(v).padStart(2, "0")}</div>
-            <div className="text-[10px] uppercase tracking-wider text-muted">{u}</div>
+          <div key={u} className="glass min-w-16 px-3 py-2 text-center">
+            <div className="font-pixel text-3xl tabular-nums text-brand">{now === null ? "--" : String(v).padStart(2, "0")}</div>
+            <div className="font-pixel text-[10px] uppercase tracking-wider text-muted">{u}</div>
           </div>
         ))}
       </div>
@@ -85,7 +85,7 @@ export function LiveQr({ trainingId }: { trainingId: string }) {
   return (
     <div className="text-center">
       {/* SVG sunucuda qrcode kütüphanesiyle üretilir; kullanıcı girdisi içermez */}
-      <img src={`data:image/svg+xml;utf8,${encodeURIComponent(data.svg)}`} alt="Yoklama QR kodu" className="mx-auto w-full max-w-sm rounded-2xl bg-white p-4" />
+      <img src={`data:image/svg+xml;utf8,${encodeURIComponent(data.svg)}`} alt="Yoklama QR kodu" className="mx-auto w-full max-w-sm rounded-none bg-white p-4" />
       <p className="mt-3 text-sm text-muted">Kod {Math.max(0, Math.round((data.exp - now) / 1000))} sn sonra yenilenir</p>
     </div>
   );

@@ -44,7 +44,7 @@ export default async function TrainingDetail({ params, searchParams }: { params:
   return (
     <div className="space-y-6">
       <PageHeader eyebrow={<Link href={`/panel/${eid}/egitimler`}>← Eğitimler</Link>} title={t.title} subtitle={`${fmtDateTime(t.startsAt)} – ${fmtDateTime(t.endsAt)} · ${t.location} · Planlanan ${plannedMin} dk`}
-        actions={isStaff && <Link href={`?qr=1`} className="inline-flex h-10 items-center rounded-xl bg-brand px-4 text-sm font-medium text-white">QR yoklama ekranı</Link>} />
+        actions={isStaff && <Link href={`?qr=1`} className="inline-flex h-10 items-center rounded-none bg-brand px-4 text-sm font-medium text-white">QR yoklama ekranı</Link>} />
       <p className="whitespace-pre-line text-sm text-muted">{t.description}</p>
       <div className="flex flex-wrap gap-2">{t.staff.map((s) => <Badge key={s.userId}>{s.user.name} · {s.role === "INSTRUCTOR" ? "Eğitmen" : "Yardımcı"}</Badge>)}{avg && <Badge tone="brand">★ {avg} ({t.feedback.length})</Badge>}</div>
 
@@ -83,9 +83,9 @@ export default async function TrainingDetail({ params, searchParams }: { params:
           )}
           <ul className="space-y-3">
             {t.questions.map((q) => (
-              <li key={q.id} className="rounded-xl border border-line p-3 text-sm">
+              <li key={q.id} className="rounded-none border border-line p-3 text-sm">
                 <p><b>{askers.find((u) => u.id === q.userId)?.name}:</b> {q.body}</p>
-                {q.answer ? <p className="mt-2 rounded-lg bg-brand/10 p-2 text-sm">↳ {q.answer}</p> : isStaff ? (
+                {q.answer ? <p className="mt-2 rounded-none bg-brand/10 p-2 text-sm">↳ {q.answer}</p> : isStaff ? (
                   <ActionForm action={answerQuestionAction} className="mt-2 flex gap-2 space-y-0">
                     <input type="hidden" name="questionId" value={q.id} />
                     <input name="answer" aria-label="Cevap" className={inputCls} required maxLength={4000} /><Submit variant="secondary">Yanıtla</Submit>

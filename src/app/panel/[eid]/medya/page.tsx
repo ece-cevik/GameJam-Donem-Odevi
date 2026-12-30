@@ -23,7 +23,7 @@ export default async function Media({ params, searchParams }: { params: Promise<
   return (
     <div className="space-y-6">
       <PageHeader title="Medya ve sosyal paylaşım" subtitle="Herkese açık paylaşımlar etkinlik sayfasında ve canlı duvarda görünür; etkinliğe özel olanları yalnızca etkinlik üyeleri görür."
-        actions={<a href={`/duvar/${event.slug}`} className="inline-flex h-10 items-center rounded-xl px-4 text-sm glass">Canlı duvar ↗</a>} />
+        actions={<a href={`/duvar/${event.slug}`} className="inline-flex h-10 items-center rounded-none px-4 text-sm glass">Canlı duvar ↗</a>} />
       <div className="flex flex-wrap gap-2">
         <a href="?" className={`rounded-full px-3 py-1 text-sm ${!album ? "bg-brand text-white" : "glass"}`}>Tümü</a>
         {albums.map((a) => <a key={a.id} href={`?album=${a.id}`} className={`rounded-full px-3 py-1 text-sm ${album === a.id ? "bg-brand text-white" : "glass"}`}>{a.name}</a>)}
@@ -49,7 +49,7 @@ export default async function Media({ params, searchParams }: { params: Promise<
       {!posts.length && <Empty title="Henüz paylaşım yok" />}
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {posts.map((p) => (
-          <article key={p.id} className="glass overflow-hidden rounded-2xl">
+          <article key={p.id} className="glass overflow-hidden rounded-none">
             {p.fileId && <img src={fileUrl(p.fileId)!} alt={p.caption || "Paylaşım"} loading="lazy" className="aspect-[4/3] w-full object-cover" />}
             {p.videoUrl && <a href={p.videoUrl} target="_blank" rel="noopener noreferrer nofollow" className="block p-4 text-brand">▶ Videoyu izle</a>}
             <div className="space-y-2 p-4 text-sm">

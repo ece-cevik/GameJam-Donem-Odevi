@@ -29,11 +29,11 @@ export default async function Archive({ searchParams }: { searchParams: Promise<
           <option value="">Tüm yıllar</option>
           {years.map((y) => <option key={y.year} value={y.year}>{y.year}</option>)}
         </select>
-        <button className="h-10 rounded-xl bg-brand px-4 text-sm font-medium text-white">Filtrele</button>
+        <button className="h-10 rounded-none bg-brand px-4 text-sm font-medium text-white">Filtrele</button>
       </form>
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {events.map((e) => (
-          <Link key={e.id} href={`/etkinlik/${e.slug}`} style={themeStyle(e.activeTheme)} className="glass group rounded-2xl p-5 hover:border-brand/60">
+          <Link key={e.id} href={`/etkinlik/${e.slug}`} style={themeStyle(e.activeTheme)} className="glass group rounded-none p-5 hover:border-brand/60">
             <div className="mb-3 h-1.5 w-16 rounded-full bg-gradient-to-r from-brand to-accent" />
             <div className="flex items-center justify-between text-xs text-muted"><span className="font-mono">{e.year}</span><Badge>{PHASE_LABEL[eventPhase(e)]}</Badge></div>
             <h2 className="mt-2 font-semibold group-hover:text-brand">{e.name}</h2>

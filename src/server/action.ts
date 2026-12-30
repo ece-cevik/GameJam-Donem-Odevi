@@ -6,12 +6,14 @@ import { fieldErrors } from "@/lib/validation";
 import { fromLocalInput } from "@/lib/phase";
 import { requireUser } from "./auth/authz";
 import type { Actor } from "./auth/session";
+import { assertNotDemo } from "./demo";
 
 /** Sunucu eylemi sarmalayıcı: kimlik doğrulama + merkezi hata yönetimi + önbellek yenileme */
 export async function run(fn: (actor: Actor) => Promise<unknown>, opts: { msg?: string; revalidate?: string | string[]; auth?: boolean } = {}): Promise<ActionResult> {
   try {
     const actor = opts.auth === false ? (null as unknown as Actor) : await requireUser();
     if (actor && actor.mustChangePassword) return { ok: false, error: "Devam etmeden önce şifrenizi değiştirmelisiniz." };
+    assertNotDemo(actor); // demo hesaplar salt okunur
     const out = await fn(actor);
     for (const p of [opts.revalidate ?? []].flat()) revalidatePath(p, "layout");
     return { ok: true, message: typeof out === "string" ? out : opts.msg };

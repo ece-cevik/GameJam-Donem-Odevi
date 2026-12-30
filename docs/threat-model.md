@@ -57,6 +57,10 @@ Teslim edilen oyunlar güvenilmez JavaScript içerir. Önlemler:
 2. Bu yanıtlar `Content-Security-Policy: sandbox allow-scripts …` başlığı taşır ve iframe `sandbox="allow-scripts allow-pointer-lock"` ile, **`allow-same-origin` olmadan** gömülür. Oyun opak bir kökende çalışır: ana sitenin çerezlerini, `localStorage`'ını, DOM'unu okuyamaz, oturum adına istek atamaz.
 3. Oyun dosyaları yalnızca yetkili kişilere (yayınlanmış final sürüm herkese; diğerleri takım, organizatör ve jüriye) jeton verilerek açılır.
 
+## Demo modu
+
+`DEMO_MODE=1` tanıtım sitesi içindir. Demo girişi istemciden e-posta almaz; sunucudaki sabit sentetik hesap listesinden birini seçer. Bu giriş IP başına hız sınırına tabidir. Demo hesaplarla açılan oturumlarda bütün sunucu eylemleri merkezi `run()` sarmalayıcısında ve başvuru/şifre eylemlerinde reddedilir (salt okunur). Demo verisi tamamen sentetiktir. Gerçek bir etkinlikte demo modu kapalı tutulmalıdır.
+
 ## Kalan riskler
 
 [limitations.md](limitations.md) dosyasına bakın (antivirüs taraması yok, oyunlar için ayrı alan adı önerisi, tek sunucu varsayımı vb.).

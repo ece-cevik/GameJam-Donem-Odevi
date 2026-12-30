@@ -40,7 +40,7 @@ export default async function ApplicationDetail({ params }: { params: Promise<{ 
               <dt className="text-muted">Başvuru</dt><dd>{fmtDateTime(a.createdAt)} (güncelleme {fmtDateTime(a.updatedAt)})</dd>
             </dl>
             <div className="mt-4 flex flex-wrap items-center gap-3">
-              <a href={`/dosya/${a.transcriptFileId}`} className="inline-flex h-9 items-center rounded-xl bg-brand/15 px-3 text-sm font-medium text-brand">📄 Transkripti indir</a>
+              <a href={`/dosya/${a.transcriptFileId}`} className="inline-flex h-9 items-center rounded-none bg-brand/15 px-3 text-sm font-medium text-brand">📄 Transkripti indir</a>
               <ActionForm action={verifyStudentAction} className="space-y-0"><input type="hidden" name="applicationId" value={a.id} /><input type="hidden" name="verified" value={String(!a.studentVerified)} /><Submit variant="secondary">{a.studentVerified ? "Öğrenci doğrulamasını kaldır" : "Öğrenci durumunu doğrula"}</Submit></ActionForm>
             </div>
             <p className="mt-2 text-xs text-muted">OBS entegrasyonu yoktur: öğrenci durumu üniversite e-postası doğrulaması + transkriptin organizatörce incelenmesiyle teyit edilir.</p>

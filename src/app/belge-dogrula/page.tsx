@@ -13,7 +13,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ n
       <form className="mb-6 flex gap-2" role="search">
         <label htmlFor="no" className="sr-only">Belge numarası</label>
         <input id="no" name="no" defaultValue={no} placeholder="GJ-2026-XXXXXXXX" className={inputCls} maxLength={30} />
-        <button className="h-10 rounded-xl bg-brand px-4 text-sm font-medium text-white">Doğrula</button>
+        <button className="h-10 rounded-none bg-brand px-4 text-sm font-medium text-white">Doğrula</button>
       </form>
       {no && (
         <Card>

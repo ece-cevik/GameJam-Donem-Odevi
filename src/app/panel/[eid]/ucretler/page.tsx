@@ -33,7 +33,7 @@ export default async function Fees({ params }: { params: Promise<{ eid: string }
   return (
     <div className="space-y-6">
       <PageHeader title={isOrg ? "Eğitmen ücretleri ve hakedişler" : "Hakedişlerim"} subtitle="Ücret, organizatörün onayladığı gerçekleşen süre × onay anındaki tarife ile otomatik hesaplanır. Tarife değişse de onaylı hakedişler korunur."
-        actions={isOrg && <><a href={`/api/disa-aktar/${eid}/payouts?format=xlsx`} className="inline-flex h-10 items-center rounded-xl px-4 text-sm glass">Excel</a><a href={`/api/disa-aktar/${eid}/payouts`} className="inline-flex h-10 items-center rounded-xl px-4 text-sm glass">CSV</a></>} />
+        actions={isOrg && <><a href={`/api/disa-aktar/${eid}/payouts?format=xlsx`} className="inline-flex h-10 items-center rounded-none px-4 text-sm glass">Excel</a><a href={`/api/disa-aktar/${eid}/payouts`} className="inline-flex h-10 items-center rounded-none px-4 text-sm glass">CSV</a></>} />
       <div className="grid gap-3 sm:grid-cols-3">
         <Stat label={isOrg ? "Toplam eğitim maliyeti" : "Toplam hakediş"} value={fmtMoney(total)} />
         <Stat label="Onaylı eğitim süresi" value={`${Math.round(minutes / 6) / 10} saat`} />

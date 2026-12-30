@@ -33,7 +33,7 @@ async function session(email, paths, tag) {
     await page.goto(B + "/giris");
     await page.fill("input[name=email]", email);
     await page.fill("input[name=password]", PASS);
-    await Promise.all([page.waitForURL(/panel|admin/, { timeout: 30000 }), page.click("button[type=submit]")]);
+    await Promise.all([page.waitForURL(/panel|admin/, { timeout: 30000 }), page.click("button[type=submit] >> text=Giriş yap")]);
   }
   for (const p of paths) {
     const r = await page.goto(B + p, { waitUntil: "networkidle", timeout: 60000 });

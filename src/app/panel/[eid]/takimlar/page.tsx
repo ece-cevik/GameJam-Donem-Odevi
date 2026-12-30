@@ -29,9 +29,9 @@ export default async function TeamsAdmin({ params }: { params: Promise<{ eid: st
     <div className="space-y-6">
       <PageHeader title="Takım oluşturma" subtitle={`Kural: ${rules.teamCount} takım × (${rules.programmersPerTeam} yazılımcı + ${rules.designersPerTeam} tasarımcı). Ayarlardan değiştirilebilir.`} />
       <div className="grid gap-3 sm:grid-cols-3">
-        <div className="glass rounded-2xl p-4"><div className="text-xs text-muted">Onaylı yazılımcı</div><div className={`text-2xl font-semibold ${progs < needP ? "text-danger" : ""}`}>{progs}/{needP}</div></div>
-        <div className="glass rounded-2xl p-4"><div className="text-xs text-muted">Onaylı tasarımcı</div><div className={`text-2xl font-semibold ${des < needD ? "text-danger" : ""}`}>{des}/{needD}</div></div>
-        <div className="glass rounded-2xl p-4"><div className="text-xs text-muted">Mevcut takım</div><div className="text-2xl font-semibold">{teams.length}</div></div>
+        <div className="glass rounded-none p-4"><div className="text-xs text-muted">Onaylı yazılımcı</div><div className={`text-2xl font-semibold ${progs < needP ? "text-danger" : ""}`}>{progs}/{needP}</div></div>
+        <div className="glass rounded-none p-4"><div className="text-xs text-muted">Onaylı tasarımcı</div><div className={`text-2xl font-semibold ${des < needD ? "text-danger" : ""}`}>{des}/{needD}</div></div>
+        <div className="glass rounded-none p-4"><div className="text-xs text-muted">Mevcut takım</div><div className="text-2xl font-semibold">{teams.length}</div></div>
       </div>
       <Card title="Dengeli ve rastgele atama">
         <p className="mb-3 text-sm text-muted">Adaylar seçim puanlarına göre &ldquo;yılan&rdquo; yöntemiyle dağıtılır; eşit puanlılar arasında rastgelelik vardır. Kontenjan yetersizse hiçbir takım oluşturulmaz.</p>
@@ -42,7 +42,7 @@ export default async function TeamsAdmin({ params }: { params: Promise<{ eid: st
             {plan.warnings.map((w) => <p key={w} className="mb-2 text-sm text-warn">⚠ {w}</p>)}
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {plan.teams.map((t) => (
-                <div key={t.name} className="rounded-xl border border-line p-3">
+                <div key={t.name} className="rounded-none border border-line p-3">
                   <div className="flex justify-between text-sm font-medium"><span>{t.name}</span><span className="text-muted tabular-nums">Σ {Math.round(t.members.reduce((s, m) => s + m.score, 0))}</span></div>
                   <ul className="mt-2 text-sm">{t.members.map((m) => <li key={m.userId}>{m.name} <span className="text-xs text-muted">{CATEGORY_LABEL[m.category]}</span></li>)}</ul>
                 </div>
@@ -60,7 +60,7 @@ export default async function TeamsAdmin({ params }: { params: Promise<{ eid: st
         <Card title="Takımlar ve manuel değişiklik">
           <div className="grid gap-3 md:grid-cols-2">
             {teams.map((t) => (
-              <div key={t.id} className="rounded-xl border border-line p-3">
+              <div key={t.id} className="rounded-none border border-line p-3">
                 <div className="mb-2 flex items-center justify-between"><span className="font-medium">{t.name}</span>{t.game && <Badge tone="ok">Teslim var</Badge>}</div>
                 <ul className="space-y-2 text-sm">
                   {t.members.map((m) => (

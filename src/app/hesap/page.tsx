@@ -16,7 +16,7 @@ export default async function Page() {
   ]);
   return (
     <div className="mx-auto max-w-3xl space-y-6">
-      <PageHeader title="Hesabım" subtitle={user.email} actions={<form action={logoutAction}><button className="h-9 rounded-xl px-3 text-sm glass">Çıkış yap</button></form>} />
+      <PageHeader title="Hesabım" subtitle={user.email} actions={<form action={logoutAction}><button className="h-9 rounded-none px-3 text-sm glass">Çıkış yap</button></form>} />
       <div className="flex flex-wrap gap-2">
         {user.isSystemAdmin && <Badge tone="brand">Sistem yöneticisi</Badge>}
         {roles.map((r) => <Badge key={r.id}>{r.event.name}: {ROLE_LABEL[r.role]}</Badge>)}

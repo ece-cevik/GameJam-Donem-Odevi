@@ -43,7 +43,7 @@ export default async function Certificates({ params }: { params: Promise<{ eid: 
               {(Object.keys(TYPES) as (keyof typeof TYPES)[]).map((t) => {
                 const tpl = tpls.find((x) => x.type === t);
                 return (
-                  <ActionForm key={t} action={certTemplateAction} className="rounded-xl border border-line p-3">
+                  <ActionForm key={t} action={certTemplateAction} className="rounded-none border border-line p-3">
                     <input type="hidden" name="eventId" value={eid} /><input type="hidden" name="type" value={t} />
                     <div className="text-sm font-semibold">{TYPES[t]}</div>
                     <Field name="title" label="Başlık" required defaultValue={tpl?.title ?? ""} />

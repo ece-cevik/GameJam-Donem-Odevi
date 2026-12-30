@@ -288,7 +288,7 @@ export function PixelRunner() {
       tabIndex={0}
       role="application"
       aria-label="Bug Kaçışı mini oyunu. Zıplamak için Boşluk veya Yukarı ok tuşu, ya da dokunun."
-      className="relative select-none overflow-hidden rounded-2xl border border-line bg-elev/60 outline-none focus-visible:ring-2 focus-visible:ring-accent"
+      className="relative select-none overflow-hidden rounded-none border border-line bg-elev/60 outline-none focus-visible:ring-2 focus-visible:ring-accent"
       onPointerDown={(e) => {
         e.currentTarget.focus();
         press();
@@ -312,7 +312,7 @@ export function PixelRunner() {
       <canvas ref={canvasRef} className="pixelated block" />
       {overlay && (
         <div className="pointer-events-none absolute inset-0 grid place-items-center">
-          <span className="pixel-kicker rounded-md bg-bg/80 px-3 py-1.5 text-sm text-fg shadow-sm">
+          <span className="pixel-kicker rounded-none bg-bg/80 px-3 py-1.5 text-sm text-fg shadow-sm">
             {state === "idle" && <span className="pixel-blink mr-1 text-accent">▶</span>}
             {overlay}
           </span>

@@ -7,6 +7,8 @@ import { hashIp } from "@/server/crypto";
 import * as auth from "@/server/services/auth";
 import { db } from "@/server/db";
 import { z } from "zod";
+import { assertNotDemo, DEMO_ACCOUNTS, isDemoMode, type DemoKey } from "@/server/demo";
+import { rateLimit } from "@/server/rate-limit";
 
 const safeNext = (v: string) => (/^\/(?!\/)[\w\-/?=&%.]*$/.test(v) ? v : "/panel"); // açık yönlendirme (open redirect) önlemi
 
@@ -65,6 +67,7 @@ export async function changePasswordAction(_: ActionResult | null, fd: FormData)
   try {
     const actor = await getActor();
     if (!actor) return { ok: false, error: "Oturum açmanız gerekiyor." };
+    assertNotDemo(actor);
     if (s(fd, "next") !== s(fd, "next2")) return { ok: false, error: "Şifreler eşleşmiyor.", fieldErrors: { next2: ["Şifreler eşleşmiyor"] } };
     await auth.changePassword(actor.id, s(fd, "current") || null, s(fd, "next"));
     // Şifre değişince diğer tüm oturumlar iptal edilir
@@ -109,4 +112,22 @@ export async function revokeSessionAction(_: ActionResult | null, fd: FormData):
     // Yalnızca kendi oturumunu iptal edebilir (IDOR önlemi)
     await db.session.updateMany({ where: { id: s(fd, "id"), userId: a.id }, data: { revokedAt: new Date() } });
   }, { msg: "Oturum kapatıldı.", revalidate: "/hesap" });
+}
+
+/** Demo modu: önceden tanımlı sentetik hesapla şifresiz giriş (yalnızca DEMO_MODE=1 iken; hesaplar salt okunur) */
+export async function demoLoginAction(_: ActionResult | null, fd: FormData): Promise<ActionResult> {
+  let target = "/panel";
+  try {
+    if (!isDemoMode()) return { ok: false, error: "Demo girişi bu sitede kapalı." };
+    const key = s(fd, "rol");
+    if (!Object.hasOwn(DEMO_ACCOUNTS, key)) return { ok: false, error: "Geçersiz demo hesabı." };
+    await rateLimit(`demo:ip:${hashIp(await clientIp())}`, 30, 15 * 60);
+    const user = await db.user.findUnique({ where: { email: DEMO_ACCOUNTS[key as DemoKey].email } });
+    if (!user || !user.isActive) return { ok: false, error: "Demo hesabı bulunamadı." };
+    await createSession(user.id);
+    if (user.isSystemAdmin && key === "admin") target = "/admin";
+  } catch (e) {
+    return toActionError(e);
+  }
+  redirect(target);
 }

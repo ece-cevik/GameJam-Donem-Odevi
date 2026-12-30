@@ -1,4 +1,15 @@
-# Canlıya alma (Docker ile)
+# Canlıya alma
+
+## Ortam değişkenleri (demo ve tanıtım)
+
+| Değişken | Anlamı |
+|---|---|
+| `DEMO_MODE=1` | Giriş sayfasında şifresiz demo düğmeleri görünür. Demo hesaplar hiçbir veriyi değiştiremez. Gerçek etkinlikte kapalı tutulmalıdır. |
+| `DEMO_SEED=1` + `SEED_PASSWORD` | Veritabanı boşsa sentetik demo verisini yükler. Şifre zorunludur, bilinen varsayılan şifre kullanılmaz. |
+| `DEMO_RESET=1` | Her açılışta demo verisini sıfırdan kurar. Yalnızca diski kalıcı olmayan barındırmalarda kullan. |
+| `MAIL_DEV_FILES=1` | SMTP yoksa e-postalar gönderilmez, dosyaya yazılır. |
+
+## Seçenek C: Kendi sunucun (Docker)
 
 Bu yöntemde tek bir Linux sunucuda dört konteyner çalışır: PostgreSQL, web uygulaması, arka plan işçisi (e-postalar, hatırlatmalar) ve Caddy. Caddy alan adın için **HTTPS sertifikasını otomatik alır ve yeniler**. Bu düzen bu projede uçtan uca denendi: migration, demo verisi, HTTPS, güvenli çerez ve CSP sorunsuz çalıştı.
 

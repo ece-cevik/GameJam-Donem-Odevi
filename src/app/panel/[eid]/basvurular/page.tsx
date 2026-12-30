@@ -30,17 +30,17 @@ export default async function Applications({ params, searchParams }: { params: P
     <div className="space-y-6">
       <PageHeader title="Başvurular ve seçim" subtitle={`Puan sıralaması: organizatör ortalaması + sınıf önceliği + önceki ret önceliği. Kontenjan: ${event.programmerQuota} yazılımcı, ${event.designerQuota} tasarımcı.`}
         actions={<>
-          <a href={`/api/disa-aktar/${eid}/applications?format=xlsx`} className="inline-flex h-10 items-center rounded-xl px-4 text-sm glass">Excel</a>
-          <a href={`/api/disa-aktar/${eid}/applications`} className="inline-flex h-10 items-center rounded-xl px-4 text-sm glass">CSV</a>
+          <a href={`/api/disa-aktar/${eid}/applications?format=xlsx`} className="inline-flex h-10 items-center rounded-none px-4 text-sm glass">Excel</a>
+          <a href={`/api/disa-aktar/${eid}/applications`} className="inline-flex h-10 items-center rounded-none px-4 text-sm glass">CSV</a>
         </>}
       />
-      <form className="glass flex flex-wrap gap-2 rounded-2xl p-3" role="search">
+      <form className="glass flex flex-wrap gap-2 rounded-none p-3" role="search">
         <input name="q" defaultValue={sp.q} placeholder="Ad veya öğrenci no" aria-label="Ara" className={`${inputCls} max-w-56`} />
         <select name="kategori" defaultValue={category ?? ""} aria-label="Kategori" className={`${inputCls} max-w-40`}><option value="">Tüm kategoriler</option><option value="PROGRAMMER">Yazılımcı</option><option value="DESIGNER">Tasarımcı</option></select>
         <select name="durum" defaultValue={status ?? ""} aria-label="Durum" className={`${inputCls} max-w-48`}><option value="">Tüm durumlar</option>{Object.entries(APP_STATUS_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
         <select name="sinif" defaultValue={classYear ?? ""} aria-label="Sınıf" className={`${inputCls} max-w-32`}><option value="">Tüm sınıflar</option>{[1, 2, 3, 4, 5, 6].map((n) => <option key={n} value={n}>{n}. sınıf</option>)}</select>
         <select name="fakulte" defaultValue={sp.fakulte ?? ""} aria-label="Fakülte" className={`${inputCls} max-w-56`}><option value="">Tüm fakülteler</option>{faculties.map((f) => <option key={f.id} value={f.id}>{f.name}</option>)}</select>
-        <button className="h-10 rounded-xl bg-brand px-4 text-sm font-medium text-white">Filtrele</button>
+        <button className="h-10 rounded-none bg-brand px-4 text-sm font-medium text-white">Filtrele</button>
       </form>
       <Table head={["#", "Ad", "Kategori", "Bölüm / Sınıf", "GNO", "Puan", "Öncelik", "Nihai", "Durum", ""]} empty={!rows.length}>
         {pageRows.map((a, i) => (
@@ -60,7 +60,7 @@ export default async function Applications({ params, searchParams }: { params: P
       </Table>
       {rows.length > PAGE && (
         <nav className="flex gap-2" aria-label="Sayfalama">
-          {Array.from({ length: Math.ceil(rows.length / PAGE) }, (_, i) => i + 1).map((p) => <Link key={p} href={`?${qs(p)}`} aria-current={p === page ? "page" : undefined} className={`grid size-9 place-items-center rounded-lg text-sm ${p === page ? "bg-brand text-white" : "glass"}`}>{p}</Link>)}
+          {Array.from({ length: Math.ceil(rows.length / PAGE) }, (_, i) => i + 1).map((p) => <Link key={p} href={`?${qs(p)}`} aria-current={p === page ? "page" : undefined} className={`grid size-9 place-items-center rounded-none text-sm ${p === page ? "bg-brand text-white" : "glass"}`}>{p}</Link>)}
         </nav>
       )}
       <div className="grid gap-6 lg:grid-cols-2">

@@ -34,7 +34,7 @@ export default async function ApplyPage({ params }: { params: Promise<{ slug: st
         <Card className="mb-6" title="Başvuru durumu" action={<Badge tone={app.status === "CONFIRMED" || app.status === "INVITED" ? "ok" : app.status === "REJECTED" ? "danger" : "brand"}>{APP_STATUS_LABEL[app.status]}</Badge>}>
           <p className="text-sm text-muted">{CATEGORY_LABEL[app.category]} · {app.department.name} · {app.classYear}. sınıf · Son güncelleme {fmtDateTime(app.updatedAt)}</p>
           {app.status === "INVITED" && app.inviteExpiresAt && (
-            <div className="mt-4 rounded-xl border border-ok/40 bg-ok/10 p-4">
+            <div className="mt-4 rounded-none border border-ok/40 bg-ok/10 p-4">
               <p className="text-sm">🎉 Kabul edildiniz! Katılımınızı <b>{fmtDateTime(app.inviteExpiresAt)}</b> tarihine kadar onaylayın.</p>
               {!user?.passwordHash && <p className="mt-1 text-xs text-muted">Hesabınızı etkinleştirmek için e-postanıza gönderilen aktivasyon bağlantısını kullanın.</p>}
               <div className="mt-3 flex gap-2">

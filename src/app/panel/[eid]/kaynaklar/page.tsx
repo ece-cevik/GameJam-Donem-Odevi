@@ -21,7 +21,7 @@ export default async function Resources({ params }: { params: Promise<{ eid: str
   const hidden = <input type="hidden" name="eventId" value={eid} />;
   return (
     <div className="space-y-6">
-      <PageHeader title="Sponsor, bütçe ve kaynaklar" actions={<a href={`/api/disa-aktar/${eid}/budget?format=xlsx`} className="inline-flex h-10 items-center rounded-xl px-4 text-sm glass">Maliyet raporu (Excel)</a>} />
+      <PageHeader title="Sponsor, bütçe ve kaynaklar" actions={<a href={`/api/disa-aktar/${eid}/budget?format=xlsx`} className="inline-flex h-10 items-center rounded-none px-4 text-sm glass">Maliyet raporu (Excel)</a>} />
       <div className="grid gap-3 sm:grid-cols-4">
         <Stat label="Gelir" value={fmtMoney(budget.income)} /><Stat label="Gider" value={fmtMoney(budget.expense)} /><Stat label="Eğitmen maliyeti" value={fmtMoney(budget.trainingCost)} hint="Hakedişlerden otomatik" /><Stat label="Bakiye" value={fmtMoney(budget.balance)} />
       </div>

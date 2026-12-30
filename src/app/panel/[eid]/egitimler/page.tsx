@@ -36,7 +36,7 @@ export default async function Trainings({ params }: { params: Promise<{ eid: str
                 const live = now >= t.startsAt && now <= t.endsAt;
                 const att = myAtt.find((a) => a.trainingId === t.id);
                 return (
-                  <Link key={t.id} href={`/panel/${eid}/egitimler/${t.id}`} className={`glass flex flex-wrap items-center gap-4 rounded-2xl p-4 hover:border-brand/60 ${live ? "ring-brand" : ""}`}>
+                  <Link key={t.id} href={`/panel/${eid}/egitimler/${t.id}`} className={`glass flex flex-wrap items-center gap-4 rounded-none p-4 hover:border-brand/60 ${live ? "ring-brand" : ""}`}>
                     <div className="w-28 font-mono text-sm">{timeFmt.format(t.startsAt)}–{timeFmt.format(t.endsAt)}</div>
                     <div className="min-w-0 flex-1"><div className="font-medium">{t.title}</div><div className="text-xs text-muted">{t.location} · {t.staff.map((s) => `${s.user.name}${s.role === "ASSISTANT" ? " (yrd.)" : ""}`).join(", ")}</div></div>
                     <div className="flex gap-1">{live && <Badge tone="brand">Şimdi</Badge>}{att && <Badge tone="ok">{att.status === "LATE" ? "Geç" : att.status === "EXCUSED" ? "Mazeretli" : att.status === "ABSENT" ? "Devamsız" : "Katıldın"}</Badge>}<Badge>{t._count.materials} materyal</Badge></div>

@@ -32,7 +32,7 @@ export default async function GamePage({ params, searchParams }: { params: Promi
 
   return (
     <div style={themeStyle(game.event.activeTheme)} className="space-y-6 font-sans">
-      {!game.publishedAt && <div className="rounded-xl border border-warn/40 bg-warn/10 p-3 text-sm text-warn">Bu oyun henüz yayınlanmadı – yalnızca takım, jüri ve organizatörler görebilir.</div>}
+      {!game.publishedAt && <div className="rounded-none border border-warn/40 bg-warn/10 p-3 text-sm text-warn">Bu oyun henüz yayınlanmadı – yalnızca takım, jüri ve organizatörler görebilir.</div>}
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <Link href={`/etkinlik/${game.event.slug}`} className="text-sm text-brand">← {game.event.name}</Link>
@@ -49,7 +49,7 @@ export default async function GamePage({ params, searchParams }: { params: Promi
       </div>
 
       {version.html5Entry && version.gameFileId ? (
-        <div className="overflow-hidden rounded-2xl border border-line bg-black">
+        <div className="overflow-hidden rounded-none border border-line bg-black">
           {/* İzolasyon: sandbox (allow-same-origin YOK) → oyun opak kökende çalışır; oturum çerezlerine, API'ye ve ana sayfaya erişemez. Sunucu ayrıca CSP sandbox başlığı gönderir. */}
           <iframe
             src={`/oyna/${playToken(version.id)}/${version.html5Entry.split("/").map(encodeURIComponent).join("/")}`}
@@ -62,15 +62,15 @@ export default async function GamePage({ params, searchParams }: { params: Promi
           />
         </div>
       ) : version.coverFileId ? (
-        <img src={fileUrl(version.coverFileId)!} alt="" className="aspect-video w-full rounded-2xl object-cover" />
+        <img src={fileUrl(version.coverFileId)!} alt="" className="aspect-video w-full rounded-none object-cover" />
       ) : null}
 
       <div className="grid gap-6 lg:grid-cols-[2fr_1fr]">
         <div className="space-y-6">
           <Card title="Oyun hakkında"><p className="whitespace-pre-line text-sm text-muted">{version.description}</p></Card>
           <Card title="Nasıl oynanır?"><p className="whitespace-pre-line text-sm text-muted">{version.instructions}</p></Card>
-          {embed && <div className="overflow-hidden rounded-2xl border border-line"><iframe src={embed} title="Tanıtım videosu" className="aspect-video w-full" sandbox="allow-scripts allow-same-origin allow-presentation" allow="fullscreen" referrerPolicy="strict-origin-when-cross-origin" loading="lazy" /></div>}
-          {version.screenshotIds.length > 0 && <div className="grid grid-cols-2 gap-3">{version.screenshotIds.map((id) => <img key={id} src={fileUrl(id)!} alt="Ekran görüntüsü" loading="lazy" className="rounded-xl" />)}</div>}
+          {embed && <div className="overflow-hidden rounded-none border border-line"><iframe src={embed} title="Tanıtım videosu" className="aspect-video w-full" sandbox="allow-scripts allow-same-origin allow-presentation" allow="fullscreen" referrerPolicy="strict-origin-when-cross-origin" loading="lazy" /></div>}
+          {version.screenshotIds.length > 0 && <div className="grid grid-cols-2 gap-3">{version.screenshotIds.map((id) => <img key={id} src={fileUrl(id)!} alt="Ekran görüntüsü" loading="lazy" className="rounded-none" />)}</div>}
         </div>
         <div className="space-y-6">
           <Card title="Takım">
