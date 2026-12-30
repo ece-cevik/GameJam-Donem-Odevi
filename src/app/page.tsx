@@ -8,7 +8,6 @@ import { PixelRunner } from "@/components/pixel-runner";
 import { PixelSprite } from "@/components/pixel";
 import { SpaceHero } from "@/components/space-hero";
 import { WorldMap, type MapNode } from "@/components/world-map";
-import { CharacterSelect } from "@/components/character-select";
 import { faqSchema } from "@/lib/event-config";
 import { eventPhase, fmtDate, PHASE_LABEL } from "@/lib/phase";
 import { fileUrl } from "@/server/queries";
@@ -74,11 +73,11 @@ export default async function Home() {
       {/* ───── Açılış: boyanabilir uzay ───── */}
       <SpaceHero>
         <div className="grid items-center gap-10 md:grid-cols-[1.3fr_1fr]">
-          <div className="max-w-2xl">
-            <p className="font-pixel text-sm text-[#38bdf8]">
+          <div className="max-w-2xl border-2 border-white/25 bg-white/10 p-6 shadow-[4px_4px_0_0_rgba(0,0,0,.5)] backdrop-blur-md md:p-8">
+            <p className="font-pixel text-sm text-[#7dd3fc]">
               PLAYER 1 · {phase ? PHASE_LABEL[phase].toLocaleUpperCase("tr") : "HAZIR"}<span className="pixel-blink">_</span>
             </p>
-            <h1 className="mt-3 font-pixel text-5xl leading-[1.05] tracking-wide drop-shadow-[3px_3px_0_#000] md:text-7xl">
+            <h1 className="mt-3 font-pixel text-3xl leading-[1.1] drop-shadow-[2px_2px_0_#000] md:text-4xl">
               Oyununu yap,
               <br />
               <span className="bg-gradient-to-r from-[#a78bfa] via-[#818cf8] to-[#38bdf8] bg-clip-text text-transparent">yörüngeye çık.</span>
@@ -117,7 +116,7 @@ export default async function Home() {
           <div key={l as string} className="glass flex items-center gap-4 p-4">
             <PixelSprite name={sp as "heart"} size={4} />
             <div>
-              <div className="font-pixel text-3xl tabular-nums">{String(v).padStart(3, "0")}</div>
+              <div className="font-pixel text-2xl tabular-nums">{String(v).padStart(3, "0")}</div>
               <div className="font-pixel text-xs text-muted">{l as string}</div>
             </div>
           </div>
@@ -128,26 +127,18 @@ export default async function Home() {
       {featured && (
         <section id="harita" aria-labelledby="harita-baslik" className="scroll-mt-20">
           <p className="font-pixel text-xs text-accent">WORLD 1 · {featured.name.toLocaleUpperCase("tr")}</p>
-          <h2 id="harita-baslik" className="mb-1 font-pixel text-3xl tracking-wide">Başvurudan sertifikaya beş seviye</h2>
+          <h2 id="harita-baslik" className="mb-1 font-pixel text-2xl">Başvurudan sertifikaya beş seviye</h2>
           <p className="mb-6 text-muted">Bir seviyeye bas, o aşamada neler olduğunu gör.</p>
           <WorldMap nodes={nodes} />
         </section>
       )}
-
-      {/* ───── Karakter seçimi ───── */}
-      <section aria-labelledby="karakter" className="scroll-mt-20">
-        <p className="font-pixel text-xs text-accent">CHARACTER SELECT</p>
-        <h2 id="karakter" className="mb-1 font-pixel text-3xl tracking-wide">Herkesin kendi ekranı var</h2>
-        <p className="mb-6 text-muted">Platformda her rol yalnızca kendi işine ve kendi verisine erişir.</p>
-        <CharacterSelect />
-      </section>
 
       {/* ───── Bonus seviye ───── */}
       <section id="bonus" aria-labelledby="mini-oyun" className="scroll-mt-20">
         <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
           <div>
             <p className="font-pixel text-xs text-accent">BONUS LEVEL</p>
-            <h2 id="mini-oyun" className="font-pixel text-3xl tracking-wide">Mola ver: Bug Kaçışı</h2>
+            <h2 id="mini-oyun" className="font-pixel text-2xl">Mola ver: Bug Kaçışı</h2>
             <p className="mt-1 text-muted">Teslim saatine yetiş! Bug&apos;ların üzerinden zıpla, altınları topla. <kbd className="font-pixel border-2 border-line px-1.5 text-xs">Space</kbd> / <kbd className="font-pixel border-2 border-line px-1.5 text-xs">↑</kbd> ya da dokun.</p>
           </div>
           <div className="flex items-center gap-2"><PixelSprite name="bug" size={3} /><PixelSprite name="coin" size={3} /></div>
@@ -159,7 +150,7 @@ export default async function Home() {
       {games.length > 0 && (
         <section id="arcade" aria-labelledby="arcade-baslik" className="scroll-mt-20">
           <p className="font-pixel text-xs text-accent">ARCADE</p>
-          <h2 id="arcade-baslik" className="mb-1 font-pixel text-3xl tracking-wide">Jam&apos;den çıkan oyunlar</h2>
+          <h2 id="arcade-baslik" className="mb-1 font-pixel text-2xl">Jam&apos;den çıkan oyunlar</h2>
           <p className="mb-6 text-muted">Önceki etkinliklerde takımların yaptığı oyunlar. HTML5 olanları tarayıcıda oynayabilirsin.</p>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {games.map((g) => {
@@ -198,7 +189,7 @@ export default async function Home() {
         <div className="mb-6 flex items-end justify-between">
           <div>
             <p className="font-pixel text-xs text-accent">SAVE FILES</p>
-            <h2 id="etkinlikler" className="font-pixel text-3xl tracking-wide">Etkinlikler</h2>
+            <h2 id="etkinlikler" className="font-pixel text-2xl">Etkinlikler</h2>
           </div>
           <Link href="/arsiv" className="font-pixel text-sm text-brand">Tüm arşiv ▸</Link>
         </div>
@@ -229,7 +220,7 @@ export default async function Home() {
       <section aria-labelledby="sss" className="grid gap-8 md:grid-cols-[220px_1fr]">
         <div>
           <p className="font-pixel text-xs text-accent">NPC</p>
-          <h2 id="sss" className="font-pixel text-3xl tracking-wide">Sorular</h2>
+          <h2 id="sss" className="font-pixel text-2xl">Sorular</h2>
           <PixelSprite name="organizer" size={8} className="pixel-float mt-6 hidden md:block" />
         </div>
         <div className="space-y-3">
@@ -249,7 +240,7 @@ export default async function Home() {
         <section className="px-dialog flex flex-wrap items-center justify-between gap-4 p-6">
           <div>
             <p className="font-pixel text-xs text-accent">CONTINUE?</p>
-            <p className="font-pixel text-2xl">Bir sonraki oyun seninki olsun.</p>
+            <p className="font-pixel text-xl">Bir sonraki oyun seninki olsun.</p>
           </div>
           <ButtonLink href={`/basvuru/${featured.slug}`} className="h-12 px-6 text-base">Başvur <ArrowRight className="size-4" /></ButtonLink>
         </section>

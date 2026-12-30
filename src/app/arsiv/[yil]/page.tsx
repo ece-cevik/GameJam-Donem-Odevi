@@ -46,7 +46,7 @@ export default async function ArchiveYearPage({ params }: { params: Promise<{ yi
         <div className="flex flex-wrap items-start justify-between gap-6">
           <div className="max-w-2xl">
             <p className="font-pixel text-sm text-accent">LEVEL {a.year} · {a.edition}</p>
-            <h1 className="mt-2 font-pixel text-3xl sm:text-4xl">{a.title}</h1>
+            <h1 className="mt-2 font-pixel text-2xl sm:text-3xl">{a.title}</h1>
             {(a.dates || a.place) && <p className="mt-2 text-sm text-muted">{[a.dates, a.place].filter(Boolean).join(" · ")}</p>}
             <p className="mt-4 leading-relaxed">{a.summary}</p>
           </div>
@@ -57,7 +57,7 @@ export default async function ArchiveYearPage({ params }: { params: Promise<{ yi
             {a.stats.map((s) => (
               <div key={s.label} className="border-2 border-line bg-bg p-3">
                 <dt className="text-xs text-muted">{s.label}</dt>
-                <dd className="font-pixel text-2xl text-brand">{s.value}</dd>
+                <dd className="font-pixel text-xl text-brand">{s.value}</dd>
               </div>
             ))}
           </dl>
@@ -65,21 +65,15 @@ export default async function ArchiveYearPage({ params }: { params: Promise<{ yi
       </header>
 
       <section aria-labelledby="kazananlar">
-        <h2 id="kazananlar" className="mb-4 font-pixel text-2xl">Kazanan takımlar</h2>
+        <h2 id="kazananlar" className="mb-4 font-pixel text-xl">Kazanan takımlar</h2>
         {a.winners.length ? (
           <ol className="grid gap-4 md:grid-cols-3">
             {a.winners.map((w) => (
               <li key={w.rank} className="glass relative p-5" style={{ borderTopColor: MEDAL[w.rank].color, borderTopWidth: 6 }}>
                 <div className="flex items-center gap-3">
-                  <span className="font-pixel text-3xl" style={{ color: MEDAL[w.rank].color }}>{MEDAL[w.rank].label}</span>
+                  <span className="font-pixel text-2xl" style={{ color: MEDAL[w.rank].color }}>{MEDAL[w.rank].label}</span>
                   <h3 className="font-pixel text-xl">{w.team}</h3>
                 </div>
-                {w.members?.length ? (
-                  <ul className="mt-3 space-y-1 text-sm">
-                    {w.members.map((m) => <li key={m} className="flex items-center gap-2"><PixelSprite name="star" size={2} />{m}</li>)}
-                  </ul>
-                ) : null}
-                {w.note && <p className="mt-2 text-xs text-muted">{w.note}</p>}
               </li>
             ))}
           </ol>
@@ -87,7 +81,7 @@ export default async function ArchiveYearPage({ params }: { params: Promise<{ yi
       </section>
 
       <section aria-labelledby="foto">
-        <h2 id="foto" className="mb-4 font-pixel text-2xl">Fotoğraflar</h2>
+        <h2 id="foto" className="mb-4 font-pixel text-xl">Fotoğraflar</h2>
         {photos.length ? (
           <div className="columns-1 gap-4 sm:columns-2 lg:columns-3">
             {photos.map((p) => (
@@ -103,7 +97,7 @@ export default async function ArchiveYearPage({ params }: { params: Promise<{ yi
 
       <div className="grid gap-6 lg:grid-cols-2">
         <section aria-labelledby="egitmen">
-          <h2 id="egitmen" className="mb-4 font-pixel text-2xl">Eğitmenler</h2>
+          <h2 id="egitmen" className="mb-4 font-pixel text-xl">Eğitmenler</h2>
           {a.instructors.length ? (
             <ul className="grid gap-3 sm:grid-cols-2">
               {a.instructors.map((i) => (
@@ -116,7 +110,7 @@ export default async function ArchiveYearPage({ params }: { params: Promise<{ yi
           ) : <Empty text="Eğitmen bilgisi henüz eklenmedi." />}
         </section>
         <section aria-labelledby="juri">
-          <h2 id="juri" className="mb-4 font-pixel text-2xl">Jüri</h2>
+          <h2 id="juri" className="mb-4 font-pixel text-xl">Jüri</h2>
           {a.jury.length ? (
             <ul className="grid gap-3 sm:grid-cols-2">
               {a.jury.map((j) => (
@@ -129,7 +123,7 @@ export default async function ArchiveYearPage({ params }: { params: Promise<{ yi
 
       {a.trainings.length > 0 && (
         <section aria-labelledby="egitim">
-          <h2 id="egitim" className="mb-4 font-pixel text-2xl">Eğitim programı</h2>
+          <h2 id="egitim" className="mb-4 font-pixel text-xl">Eğitim programı</h2>
           <ol className="glass divide-y-2 divide-line">
             {a.trainings.map((t, i) => (
               <li key={i} className="flex flex-wrap items-baseline gap-x-4 gap-y-1 p-3 text-sm">

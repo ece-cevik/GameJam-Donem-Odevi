@@ -81,9 +81,9 @@ export const ARCHIVE: ArchiveYear[] = [
     ],
     jury: [],
     winners: [
-      { rank: 1, team: "GirlBoost", members: ["Beyza Nur Atılmış"], note: "Takımın Grafik Sanatlar Bölümü üyesi" },
-      { rank: 2, team: "Souls Fedaileri", members: ["Alihan Kapısız"], note: "Takımın Resim Bölümü üyesi" },
-      { rank: 3, team: "Düşbaz Game", members: ["Yüsra Nejan Sandıkcı"], note: "Takımın Grafik Sanatlar Bölümü üyesi" },
+      { rank: 1, team: "GirlBoost" },
+      { rank: 2, team: "Souls Fedaileri" },
+      { rank: 3, team: "Düşbaz Game" },
     ],
     photos: [
       { src: "/arsiv/2025/afis.jpg", alt: "GAMEJAM II etkinlik afişi", credit: BAUNTEK },
@@ -102,7 +102,7 @@ export const ARCHIVE: ArchiveYear[] = [
       { label: "BAÜN Grafik Sanatlar Bölümü haberi", url: "https://grafiksanat.balikesir.edu.tr/en/news/we-are-proud-of-all-our-department-students-who-participated-in-the-game-jam-we-congratulate-our-department-students-who-achieved-first-and-third-place-202512181112" },
       { label: "BAÜN haberi", url: "https://balikesir.edu.tr/haberler/baunlu-genc-oyun-gelistiriciler-projelerini-balikesir-teknokentte-sergiledi-202512171248" },
     ],
-    missing: ["Jüri üyeleri", "Kazanan takımların tüm üyeleri", "Oyun adları"],
+    missing: ["Jüri üyeleri", "Oyun adları"],
   },
   {
     year: 2024,
@@ -129,9 +129,9 @@ export const ARCHIVE: ArchiveYear[] = [
     trainings: [],
     jury: ["Prof. Dr. Serdar YILMAZ", "Doç. Dr. Sabri BIÇAKÇI", "Doç. Dr. Hüseyin GÜNEŞ", "Birkan BEYAZ", "Elbruz Nart ŞURUH"],
     winners: [
-      { rank: 1, team: "Trinova", members: ["Burak Aydın", "Fahri Gündüz", "İrem Zülfinaz İlden"] },
-      { rank: 2, team: "Se7en", members: ["Betül Kızılkaya", "Barış Doğan", "Rabia Gülşah Gültaş"] },
-      { rank: 3, team: "Taxi Drivers", members: ["Abdülkadir Ustasaraç", "Melih Başdemir", "Uğur Veysel Katırcı"] },
+      { rank: 1, team: "Trinova" },
+      { rank: 2, team: "Se7en" },
+      { rank: 3, team: "Taxi Drivers" },
     ],
     photos: [],
     sources: [

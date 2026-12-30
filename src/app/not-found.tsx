@@ -8,7 +8,7 @@ export default function NotFound() {
         <PixelSprite name="bug" size={6} className="pixel-float" />
         <PixelSprite name="bug" size={4} className="pixel-float-slow" />
       </div>
-      <p className="pixel-kicker text-5xl text-brand">404</p>
+      <p className="pixel-kicker text-4xl text-brand">404</p>
       <h1 className="pixel-kicker text-xl">LEVEL NOT FOUND</h1>
       <p className="text-muted">Aradığın sayfa yok ya da görme yetkin bulunmuyor. Bir bug onu yemiş olabilir.</p>
       <ButtonLink href="/">Ana sayfaya dön</ButtonLink>

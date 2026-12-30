@@ -1,8 +1,8 @@
 "use client";
 /**
  * Açılış ekranı: kuzey ışıklı piksel uzay gökyüzü. Ziyaretçi gökyüzüne tıklayıp sürükleyerek
- * piksel piksel boyayabilir (çizimi tarayıcısında saklanır). Alttaki ay yüzeyinde duran Nova,
- * fare imlecine doğru döner ve gözüyle onu takip eder.
+ * piksel piksel boyayabilir (çizimi tarayıcısında saklanır). Alttaki yarım ayın üstünde duran Nova
+ * fareye doğru döner; ay da fare hangi yöndeyse o yöne döner, Nova yürüyormuş gibi görünür.
  */
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 
@@ -40,8 +40,6 @@ const NOVA = [
 ];
 const NOVA_COLORS: Record<string, string> = { n: "#2dd4bf", N: "#0f766e", w: "#f8fafc", a: "#f0abfc", e: "#94a3b8", o: "#fb923c" };
 const EYE = { cx: 8, cy: 7.5 };
-// kraterler: [yatay konum oranı, yükseklik oranı, yarıçap]
-const CRATERS: [number, number, number][] = [[0.08, 0.6, 4], [0.24, 0.35, 3], [0.41, 0.7, 5], [0.55, 0.3, 2], [0.78, 0.55, 4], [0.92, 0.3, 3]]; // göz merkezinin sprite koordinatı
 
 function Nova({ look, flip, tilt }: { look: { x: number; y: number }; flip: boolean; tilt: number }) {
   return (
@@ -64,12 +62,19 @@ function Nova({ look, flip, tilt }: { look: { x: number; y: number }; flip: bool
 
 type Paint = Map<string, number>;
 
-/** Ay yüzeyinin x sütunundaki yüksekliği (piksel satırı cinsinden): hafif kavisli ufuk */
-const moonRows = (x: number, W: number, H: number) => {
-  const base = Math.max(10, Math.round(H * 0.17));
-  const u = (x - W / 2) / (W / 2);
-  return Math.round(base + 3 - 4 * u * u + Math.sin(x * 0.21) * 0.6);
+// Ay: yan yatmış yarım küre. Kraterler ayın kendi kutupsal koordinatlarında: [açı (rad), merkezden uzaklık oranı, yarıçap oranı]
+const MOON_CRATERS: [number, number, number][] = [
+  [0.3, 0.62, 0.13], [1.1, 0.35, 0.09], [1.9, 0.7, 0.1], [2.6, 0.45, 0.15], [3.3, 0.72, 0.08],
+  [3.9, 0.3, 0.11], [4.6, 0.6, 0.14], [5.4, 0.4, 0.08], [5.9, 0.8, 0.07], [0.8, 0.85, 0.06],
+];
+
+/** Ayın merkezi ve yarıçapı (piksel hücresi cinsinden) */
+const moonGeom = (W: number, H: number) => {
+  const R = Math.max(14, Math.round(Math.min(W * 0.4, H * 0.3)));
+  const cx = W < 110 ? Math.round(W / 2) : Math.round(W * 0.64);
+  return { R, cx, cy: H };
 };
+
 
 export function SpaceHero({ children }: { children: ReactNode }) {
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -80,7 +85,8 @@ export function SpaceHero({ children }: { children: ReactNode }) {
   const [color, setColor] = useState(0); // -1 = silgi
   const [look, setLook] = useState({ x: 0, y: 0, flip: false, tilt: 0 });
   const [count, setCount] = useState(0);
-  const [novaBottom, setNovaBottom] = useState(120);
+  const [novaPos, setNovaPos] = useState({ left: 0, bottom: 120 });
+  const moon = useRef({ angle: 0, target: 0 });
 
   // Kayıtlı çizimi yükle
   useEffect(() => {
@@ -117,8 +123,8 @@ export function SpaceHero({ children }: { children: ReactNode }) {
       canvas.height = H;
       canvas.style.width = `${W * CELL}px`;
       canvas.style.height = `${H * CELL}px`;
-      const nx = Math.floor(W * 0.62) + 6;
-      setNovaBottom((moonRows(nx, W, H) - 1) * CELL - (H * CELL - wrap.clientHeight));
+      const g = moonGeom(W, H);
+      setNovaPos({ left: g.cx * CELL - 48, bottom: (g.R - 1) * CELL - (H * CELL - wrap.clientHeight) });
       let seed = 7;
       const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
       stars = Array.from({ length: Math.round((W * H) / 45) }, () => ({ x: Math.floor(rnd() * W), y: Math.floor(rnd() * H * 0.8), p: rnd() * 6.28 }));
@@ -153,7 +159,7 @@ export function SpaceHero({ children }: { children: ReactNode }) {
             const k = i / len; // 0 üst → 1 alt
             const alpha = Math.round((Math.sin(k * Math.PI) * (0.55 - band * 0.18)) * 5) / 5 * (0.6 + 0.4 * Math.sin(x * 0.11 + t * 1.7 + band));
             if (alpha <= 0.05) continue;
-            ctx.globalAlpha = alpha;
+            ctx.globalAlpha = alpha * 0.5; // soluk: odak yazılarda kalsın
             ctx.fillStyle = AUR[Math.min(AUR.length - 1, Math.floor((1 - k) * AUR.length + band))]!;
             ctx.fillRect(x, y, 1, 1);
           }
@@ -168,24 +174,31 @@ export function SpaceHero({ children }: { children: ReactNode }) {
           ctx.fillRect(x, y, 1, 1);
         }
       }
-      // ay yüzeyi ve kraterler
-      for (let x = 0; x < W; x++) {
-        const h = moonRows(x, W, H);
-        ctx.fillStyle = "#cfc9e6";
-        ctx.fillRect(x, H - h, 1, h);
-        ctx.fillStyle = "#e6e1f5";
-        ctx.fillRect(x, H - h, 1, 1);
-        ctx.fillStyle = "#a9a2c9";
-        ctx.fillRect(x, H - Math.round(h * 0.45), 1, Math.round(h * 0.45));
+      // ay: dönen yarım küre (her piksel ayın kendi koordinatına çevrilip boyanır)
+      const m = moon.current;
+      m.angle += (m.target - m.angle) * (reduce ? 1 : 0.12);
+      const { R, cx, cy } = moonGeom(W, H);
+      const ca = Math.cos(-m.angle), sa = Math.sin(-m.angle);
+      for (let y = Math.max(0, cy - R); y < H; y++) {
+        for (let x = cx - R; x <= cx + R; x++) {
+          const dx = x + 0.5 - cx, dy = y + 0.5 - cy;
+          const d = Math.hypot(dx, dy);
+          if (d > R) continue;
+          // ışık sabit (sol üst), kraterler ayla birlikte döner
+          let col = d > R - 1.2 && dy < -R * 0.25 ? "#ece8f8" : (dx * 0.6 + dy) / R > 0.15 ? "#b3abd3" : "#cfc9e6";
+          const rx = dx * ca - dy * sa, ry = dx * sa + dy * ca;
+          for (const [a, rho, rr] of MOON_CRATERS) {
+            const kx = Math.cos(a) * rho * R, ky = Math.sin(a) * rho * R;
+            const cd = Math.hypot(rx - kx, ry - ky), cr = rr * R;
+            if (cd < cr) { col = cd > cr - 1 ? "#e2ddf3" : "#8f88b0"; break; }
+          }
+          ctx.fillStyle = col;
+          ctx.fillRect(x, y, 1, 1);
+        }
       }
-      for (const [fx, fy, r] of CRATERS) {
-        const cx = Math.round(fx * W), cy = H - Math.round(fy * moonRows(Math.round(fx * W), W, H));
-        ctx.fillStyle = "#8f88b0";
-        ctx.fillRect(cx - r, cy, r * 2, 2);
-        ctx.fillRect(cx - r + 1, cy - 1, r * 2 - 2, 1);
-        ctx.fillStyle = "#b9b2d6";
-        ctx.fillRect(cx - r + 1, cy + 2, r * 2 - 2, 1);
-      }
+      // Nova ay dönerken yürüyor gibi zıplar
+      const nv = novaRef.current;
+      if (nv) nv.style.transform = Math.abs(m.target - m.angle) > 0.01 && !reduce ? `translateY(${Math.round(ms / 90) % 2 ? -4 : 0}px)` : "";
     };
     raf = requestAnimationFrame(frame);
     return () => {
@@ -231,6 +244,9 @@ export function SpaceHero({ children }: { children: ReactNode }) {
       const ny = Math.max(-2, Math.min(2, Math.round((dy / d) * 2.2)));
       const tilt = Math.max(-8, Math.min(8, Math.round((dy / d) * -2) * 4));
       setLook((p) => (p.x === nx && p.y === ny && p.flip === flip && p.tilt === tilt ? p : { x: Math.min(2, nx), y: ny, flip, tilt }));
+      // fare sağa giderse ay sola döner: Nova o yöne yürüyormuş gibi görünür
+      const w = wrapRef.current?.clientWidth ?? 1000;
+      moon.current.target = -(dx / (w / 2)) * Math.PI;
     }
     if (drawing.current.on) {
       const c = cellAt(e);
@@ -266,7 +282,7 @@ export function SpaceHero({ children }: { children: ReactNode }) {
         }}
       />
 
-      <div ref={novaRef} className="pointer-events-none absolute left-[62%]" style={{ bottom: novaBottom }}>
+      <div ref={novaRef} className="pointer-events-none absolute" style={{ left: novaPos.left, bottom: novaPos.bottom }}>
         <Nova look={{ x: look.x, y: look.y }} flip={look.flip} tilt={look.tilt} />
       </div>
 
@@ -308,7 +324,7 @@ export function SpaceHero({ children }: { children: ReactNode }) {
           <span className="text-center font-pixel text-[10px] text-[#a39cc7]" aria-live="polite">{count}px</span>
         </div>
       </div>
-      <p className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 font-pixel text-xs text-[#2a2350]">
+      <p className="pointer-events-none absolute bottom-3 left-4 hidden font-pixel text-xs text-[#a39cc7] md:block">
         Gökyüzüne tıkla, sürükle, kendi kuzey ışığını çiz ✦
       </p>
     </section>

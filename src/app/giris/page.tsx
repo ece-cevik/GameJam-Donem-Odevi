@@ -36,7 +36,7 @@ export default async function Login({ searchParams }: { searchParams: Promise<{ 
           </div>
         </section>
       )}
-      <h1 className="mb-1 font-pixel text-3xl tracking-wide">Tekrar hoş geldin <span className="text-gradient">👾</span></h1>
+      <h1 className="mb-1 font-pixel text-2xl">Tekrar hoş geldin <span className="text-gradient">👾</span></h1>
       <p className="mb-6 text-sm text-muted">Katılımcı, eğitmen, jüri ve organizatör girişi.</p>
       {sp.sifirlandi && <p className="mb-4 rounded-none border border-ok/40 bg-ok/10 p-3 text-sm text-ok">Şifreniz sıfırlandı. Yeni şifrenizle giriş yapın.</p>}
       <Card>

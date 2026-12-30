@@ -62,7 +62,7 @@ export function CharacterSelect() {
       </div>
       <div role="tabpanel" className="px-dialog p-5">
         <p className="font-pixel text-xs text-accent">PLAYER SELECT</p>
-        <h3 className="font-pixel text-2xl">{h.name}</h3>
+        <h3 className="font-pixel text-xl">{h.name}</h3>
         <p className="text-sm text-muted">{h.tagline}</p>
         <dl className="mt-4 space-y-2">
           {h.stats.map(([k, v]) => (

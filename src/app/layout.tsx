@@ -31,7 +31,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <nav aria-label="Ana menü" className="mx-auto flex h-14 max-w-7xl items-center gap-1 px-4">
             <Link href="/" className="mr-3 flex items-center gap-2 font-semibold tracking-tight">
               <PixelSprite name="controller" size={3} />
-              <span className="hidden font-pixel text-lg tracking-wide sm:inline">BAÜN<span className="text-brand"> Game Jam</span></span>
+              <span className="hidden font-pixel text-lg sm:inline">BAÜN<span className="text-brand"> Game Jam</span></span>
             </Link>
             <Link href="/#harita" className="hidden px-3 py-1.5 font-pixel text-sm text-muted hover:bg-fg/5 hover:text-fg md:inline">Süreç</Link>
             <Link href="/#arcade" className="hidden px-3 py-1.5 font-pixel text-sm text-muted hover:bg-fg/5 hover:text-fg md:inline">Oyunlar</Link>

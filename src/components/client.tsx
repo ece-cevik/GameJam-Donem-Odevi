@@ -47,7 +47,7 @@ export function Countdown({ to, label }: { to: string; label: string }) {
       <div className="flex gap-2" aria-live="off">
         {parts.map(([u, v]) => (
           <div key={u} className="glass min-w-16 px-3 py-2 text-center">
-            <div className="font-pixel text-3xl tabular-nums text-brand">{now === null ? "--" : String(v).padStart(2, "0")}</div>
+            <div className="font-pixel text-2xl tabular-nums text-brand">{now === null ? "--" : String(v).padStart(2, "0")}</div>
             <div className="font-pixel text-[10px] uppercase tracking-wider text-muted">{u}</div>
           </div>
         ))}

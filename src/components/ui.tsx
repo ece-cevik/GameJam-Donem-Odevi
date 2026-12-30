@@ -27,7 +27,7 @@ export function Card({ className, children, title, action }: { className?: strin
     <section className={clsx("glass p-5", className)}>
       {(title || action) && (
         <div className="mb-4 flex items-center justify-between gap-3">
-          {title && <h2 className="font-pixel text-base tracking-wide">{title}</h2>}
+          {title && <h2 className="font-pixel text-base">{title}</h2>}
           {action}
         </div>
       )}
@@ -58,7 +58,7 @@ export function PageHeader({ title, subtitle, actions, eyebrow }: { title: React
     <header className="mb-6 flex flex-wrap items-end justify-between gap-4 fade-up">
       <div>
         {eyebrow && <div className="mb-1 font-pixel text-xs uppercase tracking-[.18em] text-brand">{eyebrow}</div>}
-        <h1 className="font-pixel text-2xl tracking-wide md:text-3xl">{title}</h1>
+        <h1 className="font-pixel text-xl md:text-2xl">{title}</h1>
         {subtitle && <p className="mt-1 max-w-2xl text-sm text-muted">{subtitle}</p>}
       </div>
       {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
@@ -70,7 +70,7 @@ export function Stat({ label, value, hint }: { label: string; value: ReactNode; 
   return (
     <div className="glass p-4">
       <div className="font-pixel text-xs uppercase tracking-wider text-muted">{label}</div>
-      <div className="mt-1 font-pixel text-2xl tabular-nums">{value}</div>
+      <div className="mt-1 font-pixel text-xl tabular-nums">{value}</div>
       {hint && <div className="mt-1 text-xs text-muted">{hint}</div>}
     </div>
   );

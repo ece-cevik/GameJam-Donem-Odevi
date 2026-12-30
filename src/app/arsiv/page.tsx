@@ -29,7 +29,7 @@ export default async function Archive({ searchParams }: { searchParams: Promise<
           {ARCHIVE.map((a) => (
             <Link key={a.year} href={`/arsiv/${a.year}`} className="glass px-corners group relative p-5 hover:border-brand">
               <div className="flex items-center justify-between">
-                <span className="font-pixel text-4xl text-brand">{a.year}</span>
+                <span className="font-pixel text-3xl text-brand">{a.year}</span>
                 <PixelSprite name={a.winners.length ? "trophy" : "cartridge"} size={4} />
               </div>
               <p className="mt-1 font-pixel text-sm text-accent">{a.edition}</p>
@@ -43,7 +43,7 @@ export default async function Archive({ searchParams }: { searchParams: Promise<
           ))}
         </div>
       </section>
-      <h2 className="mb-4 font-pixel text-2xl">Platformdaki etkinlikler</h2>
+      <h2 className="mb-4 font-pixel text-xl">Platformdaki etkinlikler</h2>
       <form className="mb-6 flex flex-wrap gap-2" role="search">
         <label className="sr-only" htmlFor="q">Ara</label>
         <input id="q" name="q" defaultValue={q} placeholder="Etkinlik, tema ara…" className={`${inputCls} max-w-xs`} />
