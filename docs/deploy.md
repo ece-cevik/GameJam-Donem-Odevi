@@ -14,7 +14,7 @@ Uygulama Vercel'e hazırdır: `vercel.json` ve `npm run vercel-build` derleme s�
 ### Kurulum
 
 1. [vercel.com](https://vercel.com/signup) adresinde **GitHub ile** ücretsiz (Hobby) hesap aç.
-2. **Add New → Project** ile `GameJam-Donem-Odevi` reposunu içe aktar. Proje adı `baun-gamejam-donem` olursa adres `https://baun-gamejam-donem.vercel.app` olur. **Henüz Deploy'a basma.**
+2. **Add New → Project** ile `GameJam-Donem-Odevi` reposunu içe aktar. Proje adı varsayılan olarak repo adından gelir, adres `https://gamejam-donem-odevi.vercel.app` olur. **Henüz Deploy'a basma.**
 3. Projede **Storage** sekmesinden **Neon (Postgres)** ekle ve projeye bağla.
 4. Yine **Storage** sekmesinden **Blob** deposu oluştur, erişimi **Private** seç ve projeye bağla.
 5. **Settings → Environment Variables** bölümüne şunları ekle:

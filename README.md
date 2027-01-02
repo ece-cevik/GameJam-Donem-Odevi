@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://baun-gamejam-donem.vercel.app"><img src="https://img.shields.io/badge/▶_CANLI_DEMO-baun--gamejam--donem.vercel.app-8b6cff?style=for-the-badge&labelColor=070514" alt="Canlı demo"></a>
+  <a href="https://gamejam-donem-odevi.vercel.app"><img src="https://img.shields.io/badge/▶_CANLI_DEMO-gamejam--donem--odevi.vercel.app-8b6cff?style=for-the-badge&labelColor=070514" alt="Canlı demo"></a>
 </p>
 
 <p align="center">
@@ -80,7 +80,7 @@
 
 ### 🌐 Canlı demo
 
-**[baun-gamejam-donem.vercel.app](https://baun-gamejam-donem.vercel.app)**: Giriş → **Demo olarak gez** ile organizatör, katılımcı, eğitmen veya jüri olarak gez.
+**[gamejam-donem-odevi.vercel.app](https://gamejam-donem-odevi.vercel.app)**: Giriş → **Demo olarak gez** ile organizatör, katılımcı, eğitmen veya jüri olarak gez.
 
 ### 🐳 Docker ile kendi bilgisayarında
 
