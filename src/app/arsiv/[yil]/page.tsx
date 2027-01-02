@@ -1,5 +1,3 @@
-import { existsSync } from "node:fs";
-import path from "node:path";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ARCHIVE, archiveYear } from "@/lib/archive-data";
@@ -17,16 +15,12 @@ export async function generateMetadata({ params }: { params: Promise<{ yil: stri
 
 const MEDAL = { 1: { label: "1.", color: "#facc15" }, 2: { label: "2.", color: "#cbd5e1" }, 3: { label: "3.", color: "#f59e0b" } } as const;
 
-function hasFile(src: string) {
-  return existsSync(path.join(process.cwd(), "public", src));
-}
-
 export default async function ArchiveYearPage({ params }: { params: Promise<{ yil: string }> }) {
   const { yil } = await params;
   if (!/^\d{4}$/.test(yil)) notFound();
   const a = archiveYear(Number(yil));
   if (!a) notFound();
-  const photos = a.photos.filter((p) => hasFile(p.src));
+  const photos = a.photos;
   const idx = ARCHIVE.findIndex((x) => x.year === a.year);
   const newer = ARCHIVE[idx - 1];
   const older = ARCHIVE[idx + 1];

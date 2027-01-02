@@ -1,5 +1,5 @@
 import "server-only";
-import { mkdir, readFile, rm, writeFile, stat } from "node:fs/promises";
+import { stat } from "node:fs/promises";
 import path from "node:path";
 import { fileTypeFromBuffer } from "file-type";
 import sharp from "sharp";
@@ -7,6 +7,7 @@ import yauzl from "yauzl";
 import { db } from "./db";
 import { randomToken, sha256 } from "./crypto";
 import { AppError } from "./errors";
+import { deleteGameFiles, deleteObject, getObject, putObject, storageRoot } from "./object-store";
 import type { FileVisibility } from "@/generated/prisma/client";
 
 /**
@@ -43,14 +44,15 @@ const RULES: Record<Purpose, { mimes: string[]; maxMb: number; visibility: FileV
 };
 const USER_QUOTA_MB = 500;
 
-export const storageRoot = () => path.resolve(process.env.STORAGE_DIR || "./storage");
-const filePath = (key: string) => {
+export { storageRoot };
+const objectKey = (key: string) => {
   if (!/^[A-Za-z0-9_-]{20,64}$/.test(key)) throw new Error("invalid storage key");
-  return path.join(storageRoot(), "objects", key);
+  return `objects/${key}`;
 };
-export const gameDir = (fileId: string) => {
+/** Açılmış HTML5 oyun dosyasının depo anahtarı (göreli yol önceden doğrulanmış olmalı) */
+export const gameKey = (fileId: string, rel: string) => {
   if (!/^[a-z0-9]{10,40}$/.test(fileId)) throw new Error("invalid id");
-  return path.join(storageRoot(), "games", fileId);
+  return `games/${fileId}/${rel}`;
 };
 
 export function safeDisplayName(name: string) {
@@ -102,25 +104,21 @@ async function inspectZip(buf: Buffer, requireIndex: boolean): Promise<{ entries
   });
 }
 
-async function extractZip(buf: Buffer, dest: string) {
-  await mkdir(dest, { recursive: true });
+async function extractZip(buf: Buffer, fileId: string) {
+  const files: { name: string; data: Buffer }[] = [];
   await new Promise<void>((resolve, reject) => {
     yauzl.fromBuffer(buf, { lazyEntries: true, strictFileNames: true, validateEntrySizes: true }, (err, zip) => {
       if (err || !zip) return reject(err);
       zip.on("entry", (e: yauzl.Entry) => {
-        const target = path.resolve(dest, e.fileName);
-        if (!target.startsWith(dest + path.sep)) return reject(new Error("path traversal"));
-        if (e.fileName.endsWith("/")) {
-          mkdir(target, { recursive: true }).then(() => zip.readEntry(), reject);
-          return;
-        }
-        zip.openReadStream(e, async (er, stream) => {
+        const name = path.posix.normalize(e.fileName);
+        if (name.startsWith("..") || name.startsWith("/") || name.includes("\\")) return reject(new Error("path traversal"));
+        if (e.fileName.endsWith("/")) return zip.readEntry();
+        zip.openReadStream(e, (er, stream) => {
           if (er || !stream) return reject(er);
           const chunks: Buffer[] = [];
           stream.on("data", (c: Buffer) => chunks.push(c));
-          stream.on("end", async () => {
-            await mkdir(path.dirname(target), { recursive: true });
-            await writeFile(target, Buffer.concat(chunks), { mode: 0o640 });
+          stream.on("end", () => {
+            files.push({ name, data: Buffer.concat(chunks) });
             zip.readEntry();
           });
           stream.on("error", reject);
@@ -130,6 +128,10 @@ async function extractZip(buf: Buffer, dest: string) {
       zip.readEntry();
     });
   });
+  // küçük gruplar halinde paralel yükle
+  for (let i = 0; i < files.length; i += 8) {
+    await Promise.all(files.slice(i, i + 8).map((f) => putObject(gameKey(fileId, f.name), f.data)));
+  }
 }
 
 export type SavedFile = { id: string; html5Entry?: string | null };
@@ -173,9 +175,7 @@ export async function saveUpload(
   }
 
   const storageKey = randomToken(24);
-  const abs = filePath(storageKey);
-  await mkdir(path.dirname(abs), { recursive: true });
-  await writeFile(abs, buf, { mode: 0o640 });
+  await putObject(objectKey(storageKey), buf, finalMime);
 
   const rec = await db.fileObject.create({
     data: {
@@ -190,19 +190,21 @@ export async function saveUpload(
       sha256: sha256(buf),
     },
   });
-  if (opts.html5 && html5Entry) await extractZip(buf, gameDir(rec.id));
+  if (opts.html5 && html5Entry) await extractZip(buf, rec.id);
   return { id: rec.id, html5Entry };
 }
 
 export async function readStored(storageKey: string) {
-  return readFile(filePath(storageKey));
+  const b = await getObject(objectKey(storageKey));
+  if (!b) throw new Error("not found");
+  return b;
 }
 
 export async function deleteStored(id: string) {
   const f = await db.fileObject.findUnique({ where: { id } });
   if (!f) return;
-  await rm(filePath(f.storageKey), { force: true });
-  await rm(gameDir(f.id), { recursive: true, force: true }).catch(() => {});
+  await deleteObject(objectKey(f.storageKey));
+  await deleteGameFiles(f.id).catch(() => {});
   await db.fileObject.delete({ where: { id } });
 }
 

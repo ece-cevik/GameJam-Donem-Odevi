@@ -3,7 +3,10 @@
 // silen ücretsiz barındırmalarda veri ile dosyalar tutarlı kalsın diye). Gerçek etkinlikte KULLANMAYIN.
 import pg from "pg";
 import { execSync } from "node:child_process";
-const c = new pg.Client({ connectionString: process.env.DATABASE_URL?.split("?")[0] });
+// yalnızca Prisma'ya özgü "schema" parametresi atılır; sslmode gibi parametreler korunur (Neon SSL ister)
+const dbUrl = new URL(process.env.DATABASE_URL_UNPOOLED || process.env.DATABASE_URL);
+dbUrl.searchParams.delete("schema");
+const c = new pg.Client({ connectionString: dbUrl.toString() });
 await c.connect();
 if (process.env.DEMO_MODE === "1" && process.env.DEMO_RESET === "1") {
   const { rows } = await c.query(`select tablename from pg_tables where schemaname = 'public' and tablename <> '_prisma_migrations'`);

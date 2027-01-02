@@ -1,19 +1,55 @@
 # Canlıya alma
 
+## Seçenek A: Vercel (ücretsiz, canlı demo burada çalışıyor)
+
+Uygulama Vercel'e hazırdır: `vercel.json` ve `npm run vercel-build` derleme sırasında veritabanı migration'larını uygular ve istenirse demo verisini yükler.
+
+| Parça | Vercel'deki karşılığı |
+|---|---|
+| Uygulama | Next.js (sunucusuz fonksiyonlar, `fra1` bölgesi) |
+| Veritabanı | Neon Postgres (Vercel Marketplace, ücretsiz katman). `DATABASE_URL` ve `DATABASE_URL_UNPOOLED` otomatik eklenir. |
+| Dosyalar | Vercel Blob, **özel (private)** erişim. Dosyalar URL ile açılamaz, yalnızca yetki kontrollü rotalardan sunulur. `BLOB_READ_WRITE_TOKEN` otomatik eklenir. |
+| Arka plan işleri | E-postalar, yanıt gönderildikten hemen sonra işlenir (`after`). Diğer zamanlanmış işler her gün Vercel Cron ile `/api/cron` üzerinden çalışır (`CRON_SECRET` ile korunur). |
+
+### Kurulum
+
+1. [vercel.com](https://vercel.com/signup) adresinde **GitHub ile** ücretsiz (Hobby) hesap aç.
+2. **Add New → Project** ile `GameJam-Donem-Odevi` reposunu içe aktar. Proje adı `baun-gamejam-donem` olursa adres `https://baun-gamejam-donem.vercel.app` olur. **Henüz Deploy'a basma.**
+3. Projede **Storage** sekmesinden **Neon (Postgres)** ekle ve projeye bağla.
+4. Yine **Storage** sekmesinden **Blob** deposu oluştur, erişimi **Private** seç ve projeye bağla.
+5. **Settings → Environment Variables** bölümüne şunları ekle:
+
+| Değişken | Değer |
+|---|---|
+| `AUTH_SECRET` | `openssl rand -hex 32` ile üretilmiş rastgele değer |
+| `CRON_SECRET` | başka bir rastgele değer (en az 16 karakter) |
+| `SEED_PASSWORD` | demo hesapların güçlü şifresi |
+| `DEMO_MODE`, `DEMO_SEED`, `DEMO_RESET`, `MAIL_DEV_FILES` | hepsi `1` |
+
+6. **Deployments → Redeploy** (ya da ilk Deploy). Derleme 3 ila 5 dakika sürer.
+
+Repoya gönderilen her değişiklik otomatik olarak yeniden yayınlanır.
+
+### Vercel ücretsiz planının sınırları
+
+- Bir istekte yüklenebilecek dosya yaklaşık 4 MB. Büyük oyun ZIP'leri için kendi sunucunu (Seçenek B) kullan.
+- Cron işleri günde bir kez çalışır. E-postalar bundan bağımsız olarak hemen gönderilir.
+- `DEMO_RESET=1` olduğunda demo verisi her yayında sıfırdan kurulur.
+
 ## Ortam değişkenleri (demo ve tanıtım)
 
 | Değişken | Anlamı |
 |---|---|
 | `DEMO_MODE=1` | Giriş sayfasında şifresiz demo düğmeleri görünür. Demo hesaplar hiçbir veriyi değiştiremez. Gerçek etkinlikte kapalı tutulmalıdır. |
 | `DEMO_SEED=1` + `SEED_PASSWORD` | Veritabanı boşsa sentetik demo verisini yükler. Şifre zorunludur, bilinen varsayılan şifre kullanılmaz. |
-| `DEMO_RESET=1` | Her açılışta demo verisini sıfırdan kurar. Yalnızca diski kalıcı olmayan barındırmalarda kullan. |
-| `MAIL_DEV_FILES=1` | SMTP yoksa e-postalar gönderilmez, dosyaya yazılır. |
+| `DEMO_RESET=1` | Her yayında (Vercel) veya açılışta demo verisini sıfırdan kurar. Gerçek etkinlikte kullanma. |
+| `MAIL_DEV_FILES=1` | SMTP yoksa e-postalar gönderilmez, depoya dosya olarak yazılır. |
 
-## Seçenek C: Kendi sunucun (Docker)
+## Seçenek B: Kendi sunucun (Docker)
 
 Bu yöntemde tek bir Linux sunucuda dört konteyner çalışır: PostgreSQL, web uygulaması, arka plan işçisi (e-postalar, hatırlatmalar) ve Caddy. Caddy alan adın için **HTTPS sertifikasını otomatik alır ve yeniler**. Bu düzen bu projede uçtan uca denendi: migration, demo verisi, HTTPS, güvenli çerez ve CSP sorunsuz çalıştı.
 
-> Vercel gibi sunucusuz platformlar bu proje için uygun değildir. Bunun üç nedeni var: yüklenen dosyalar kalıcı diske yazılıyor, oyun ZIP'leri 100 MB'a kadar çıkabiliyor ve sürekli çalışan bir işçi süreci gerekiyor.
+> Gerçek bir etkinlikte büyük oyun ZIP'leri (100 MB'a kadar) yükleneceği için bu yöntem önerilir. Vercel'de tek istekte yüklenebilecek dosya boyutu yaklaşık 4 MB ile sınırlıdır.
 
 ## Senin hazırlaman gerekenler
 

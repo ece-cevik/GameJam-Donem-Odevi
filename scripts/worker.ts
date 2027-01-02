@@ -8,33 +8,14 @@
  * Çalıştırma: npm run worker
  */
 import "dotenv/config";
-import { processOutbox } from "@/server/mail/outbox";
-import { expireInvitesAndPromote } from "@/server/services/applications";
-import { dispatchDueAnnouncements, sendReminders } from "@/server/services/comms";
-import { autoFinalize } from "@/server/services/games";
+import { runJobs } from "@/server/jobs";
 
 let lastReminder = 0;
 let stopping = false;
 async function tick() {
-  const jobs: [string, () => Promise<unknown>][] = [
-    ["outbox", () => processOutbox()],
-    ["invites", () => expireInvitesAndPromote()],
-    ["announcements", () => dispatchDueAnnouncements()],
-    ["finalize", () => autoFinalize()],
-  ];
-  if (Date.now() - lastReminder > 3600_000) {
-    jobs.push(["reminders", () => sendReminders()]);
-    lastReminder = Date.now();
-  }
-  for (const [name, fn] of jobs) {
-    try {
-      const r = await fn();
-      if (r && (typeof r === "number" ? r > 0 : (r as { claimed?: number }).claimed)) console.log(`[worker] ${name}:`, JSON.stringify(r));
-    } catch (e) {
-      // Bir işin hatası diğerlerini durdurmaz (harici servis kesintisi yönetimi)
-      console.error(`[worker] ${name} hata:`, e instanceof Error ? e.message : e);
-    }
-  }
+  const reminders = Date.now() - lastReminder > 3600_000;
+  if (reminders) lastReminder = Date.now();
+  await runJobs({ reminders });
 }
 async function main() {
   console.log("[worker] başladı");

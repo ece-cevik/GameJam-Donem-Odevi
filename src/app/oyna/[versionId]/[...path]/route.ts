@@ -1,9 +1,9 @@
 import path from "node:path";
-import { readFile } from "node:fs/promises";
 import { NextResponse, type NextRequest } from "next/server";
 import { db } from "@/server/db";
 import { verifyPlayToken } from "@/server/services/games";
-import { gameDir } from "@/server/storage";
+import { gameKey } from "@/server/storage";
+import { getObject } from "@/server/object-store";
 
 const MIME: Record<string, string> = {
   ".html": "text/html; charset=utf-8", ".htm": "text/html; charset=utf-8", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css",
@@ -28,19 +28,19 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ ver
   if (!id) return new NextResponse("Not found", { status: 404 });
   const v = await db.gameVersion.findUnique({ where: { id } });
   if (!v || !v.gameFileId || !v.html5Entry) return new NextResponse("Not found", { status: 404 });
-  const root = gameDir(v.gameFileId);
   const rel = parts.map((p) => decodeURIComponent(p)).join("/");
-  const abs = path.resolve(root, rel);
-  if (!abs.startsWith(root + path.sep)) return new NextResponse("Not found", { status: 404 });
-  const ext = path.extname(abs).toLowerCase();
-  const type = MIME[ext];
+  // yol normalize edilir; kök dışına çıkan ya da gizli parçalar içeren yollar reddedilir
+  const norm = path.posix.normalize(rel);
+  if (!norm || norm.startsWith("..") || norm.startsWith("/") || norm.includes("\\") || norm.split("/").some((s) => s === ".." || s === "")) return new NextResponse("Not found", { status: 404 });
+  const type = MIME[path.posix.extname(norm).toLowerCase()];
   if (!type) return new NextResponse("Not found", { status: 404 });
-  let body: Buffer;
+  let body: Buffer | null;
   try {
-    body = await readFile(abs);
+    body = await getObject(gameKey(v.gameFileId, norm));
   } catch {
-    return new NextResponse("Not found", { status: 404 });
+    body = null;
   }
+  if (!body) return new NextResponse("Not found", { status: 404 });
   return new NextResponse(new Uint8Array(body), {
     headers: {
       "Content-Type": type,

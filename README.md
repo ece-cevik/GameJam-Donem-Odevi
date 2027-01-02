@@ -13,9 +13,10 @@
   <img src="https://img.shields.io/badge/PostgreSQL-16-4169e1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL 16">
   <img src="https://img.shields.io/badge/Prisma-7-2d3748?style=flat-square&logo=prisma&logoColor=white" alt="Prisma 7">
   <img src="https://img.shields.io/badge/Tailwind-v4-38bdf8?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS v4">
+  <img src="https://img.shields.io/badge/Vercel-yayında-000000?style=flat-square&logo=vercel&logoColor=white" alt="Vercel">
   <img src="https://img.shields.io/badge/Docker-hazır-2496ed?style=flat-square&logo=docker&logoColor=white" alt="Docker">
   <br>
-  <img src="https://img.shields.io/badge/testler-50%2F50_geçti-22c55e?style=flat-square" alt="50/50 test geçti">
+  <img src="https://img.shields.io/badge/testler-53%2F53_geçti-22c55e?style=flat-square" alt="53/53 test geçti">
   <img src="https://img.shields.io/badge/güvenlik-OWASP_Top_10-a855f7?style=flat-square" alt="OWASP Top 10">
   <img src="https://img.shields.io/badge/npm_audit-0_zafiyet-22c55e?style=flat-square" alt="npm audit 0 zafiyet">
   <img src="https://img.shields.io/badge/veri-sentetik-94a3b8?style=flat-square" alt="Sentetik veri">
@@ -80,9 +81,6 @@
 ### 🌐 Canlı demo
 
 **[baun-gamejam-donem.vercel.app](https://baun-gamejam-donem.vercel.app)**: Giriş → **Demo olarak gez** ile organizatör, katılımcı, eğitmen veya jüri olarak gez.
-
-> [!NOTE]
-> Ücretsiz sunucu 15 dakika kullanılmayınca uyur; ilk açılış yaklaşık 1 dakika sürebilir.
 
 ### 🐳 Docker ile kendi bilgisayarında
 
@@ -172,6 +170,7 @@ Tehdit analizi ve OWASP Top 10 eşlemesi: [docs/threat-model.md](docs/threat-mod
 
 | Yol | Ne zaman | Nasıl |
 |---|---|---|
+| **Vercel** (ücretsiz) | Canlı demo ve tanıtım | `vercel.json` hazır: repoyu içe aktar, Neon Postgres ve Blob depolamayı bağla |
 | **Kendi sunucun** | Gerçek kullanım | `deploy/` içinde Docker Compose + Caddy ile otomatik HTTPS |
 
 Adım adım anlatım: [docs/deploy.md](docs/deploy.md)

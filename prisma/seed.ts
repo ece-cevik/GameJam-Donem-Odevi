@@ -4,8 +4,6 @@
  * Demo şifresi SEED_PASSWORD ortam değişkeninden alınır (yoksa yerel geliştirme için varsayılan).
  */
 import "dotenv/config";
-import { mkdir, writeFile } from "node:fs/promises";
-import path from "node:path";
 import { crc32 } from "node:zlib";
 import { createHash, randomBytes } from "node:crypto";
 import { PrismaPg } from "@prisma/adapter-pg";
@@ -13,6 +11,7 @@ import { hash } from "@node-rs/argon2";
 import { PrismaClient, type Category, type Prisma } from "../src/generated/prisma/client";
 import { defaultEventConfig } from "../src/lib/event-config";
 import { buildTeams } from "../src/lib/team-builder";
+import { putObject } from "../src/server/object-store";
 
 if (process.env.NODE_ENV === "production" && process.env.ALLOW_PROD_SEED !== "1") {
   console.error("Üretimde seed çalıştırmak için ALLOW_PROD_SEED=1 gerekir.");
@@ -26,7 +25,6 @@ const pick = <T,>(a: T[]) => a[Math.floor(rnd() * a.length)]!;
 const H = 3600_000, D = 24 * H;
 const now = Date.now();
 const at = (days: number, hours = 0) => new Date(now + days * D + hours * H);
-const STORAGE = path.resolve(process.env.STORAGE_DIR || "./storage");
 
 const FIRST = ["Ahmet", "Ayşe", "Mehmet", "Zeynep", "Mustafa", "Elif", "Can", "Ece", "Burak", "Selin", "Emre", "Deniz", "Kaan", "İrem", "Oğuz", "Buse", "Yiğit", "Melis", "Arda", "Nehir", "Efe", "Defne", "Baran", "Ceren", "Umut", "Sena", "Tuna", "Gizem", "Onur", "Ilgın"];
 const LAST = ["Yılmaz", "Kaya", "Demir", "Şahin", "Çelik", "Yıldız", "Aydın", "Öztürk", "Arslan", "Doğan", "Kılıç", "Aslan", "Çetin", "Koç", "Kurt", "Özdemir", "Polat", "Erdem", "Güneş", "Aksoy"];
@@ -40,8 +38,7 @@ const FACULTIES: Record<string, string[]> = {
 
 async function storeFile(buf: Buffer, opts: { purpose: string; visibility: "PUBLIC" | "PRIVATE"; mime: string; name: string; ownerId?: string; eventId?: string }) {
   const key = randomBytes(24).toString("base64url");
-  await mkdir(path.join(STORAGE, "objects"), { recursive: true });
-  await writeFile(path.join(STORAGE, "objects", key), buf);
+  await putObject(`objects/${key}`, buf, opts.mime);
   return db.fileObject.create({ data: { storageKey: key, purpose: opts.purpose, visibility: opts.visibility, mime: opts.mime, size: buf.length, sha256: createHash("sha256").update(buf).digest("hex"), originalName: opts.name, ownerId: opts.ownerId, eventId: opts.eventId } });
 }
 const fakePdf = (title: string) => Buffer.from(`%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj 2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj 3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 300 100]/Contents 4 0 R/Resources<<>>>>endobj 4 0 obj<</Length 44>>stream\nBT /F1 12 Tf 10 50 Td (SENTETIK ${title.replace(/[()\\]/g, "")}) Tj ET\nendstream endobj\ntrailer<</Root 1 0 R>>\n%%EOF`);
@@ -233,10 +230,8 @@ async function main() {
       if (i === 0) {
         const z = zip({ "index.html": DEMO_GAME, "game.js": DEMO_JS });
         const f = await storeFile(z, { purpose: "GAME_BUILD", visibility: "PRIVATE", mime: "application/zip", name: "neon-kacis.zip", ownerId: members[0]!.userId, eventId: ev.id });
-        const dir = path.join(STORAGE, "games", f.id);
-        await mkdir(dir, { recursive: true });
-        await writeFile(path.join(dir, "index.html"), DEMO_GAME);
-        await writeFile(path.join(dir, "game.js"), DEMO_JS);
+        await putObject(`games/${f.id}/index.html`, DEMO_GAME, "text/html");
+        await putObject(`games/${f.id}/game.js`, DEMO_JS, "text/javascript");
         html5 = { fileId: f.id };
       }
       let last;

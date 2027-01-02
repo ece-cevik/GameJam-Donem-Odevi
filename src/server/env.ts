@@ -20,7 +20,13 @@ const schema = z.object({
 let cached: z.infer<typeof schema> | null = null;
 export function env() {
   if (!cached) {
-    const parsed = schema.safeParse(process.env);
+    const vercelUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
+    const parsed = schema.safeParse({
+      ...process.env,
+      // Vercel: adres ve proxy ayarı platformdan gelir
+      APP_URL: process.env.APP_URL || (vercelUrl ? `https://${vercelUrl}` : undefined),
+      TRUST_PROXY: process.env.TRUST_PROXY || (process.env.VERCEL ? "1" : undefined),
+    });
     if (!parsed.success) {
       // Değerleri değil yalnızca alan adlarını logla
       throw new Error("Geçersiz ortam değişkenleri: " + parsed.error.issues.map((i) => i.path.join(".")).join(", "));

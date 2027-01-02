@@ -8,6 +8,8 @@ const nextConfig: NextConfig = {
     proxyClientMaxBodySize: "110mb",
   },
   images: { unoptimized: true },
+  // PDF sertifika/rapor fontları çalışma anında diskten okunur: sunucusuz pakete dahil et
+  outputFileTracingIncludes: { "/**": ["./node_modules/dejavu-fonts-ttf/ttf/DejaVuSans.ttf", "./node_modules/dejavu-fonts-ttf/ttf/DejaVuSans-Bold.ttf"] },
   turbopack: {
     rules: { "*.css": { loaders: ["@tailwindcss/turbopack"], as: "*.css" } },
   },

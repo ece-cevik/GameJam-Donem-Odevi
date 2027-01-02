@@ -16,13 +16,15 @@
     "test": "vitest run",
     "test:smoke": "node scripts/smoke.mjs",
     "build:worker": "esbuild scripts/worker.ts --bundle --platform=node --target=node22 --format=esm --packages=external --alias:server-only=./scripts/server-only-empty.mjs --alias:next/navigation=next/navigation.js --alias:next/headers=next/headers.js --alias:next/cache=next/cache.js --outfile=dist/worker.mjs --log-level=warning",
-    "worker:prod": "node dist/worker.mjs"
+    "worker:prod": "node dist/worker.mjs",
+    "vercel-build": "node scripts/vercel-build.mjs"
   },
   "dependencies": {
     "@node-rs/argon2": "^2.2.2",
     "@pdf-lib/fontkit": "^1.1.1",
     "@prisma/adapter-pg": "^7.10.1",
     "@prisma/client": "^7.10.1",
+    "@vercel/blob": "^3.0.1",
     "clsx": "^2.1.1",
     "dejavu-fonts-ttf": "^2.37.3",
     "dotenv": "^18.0.10",

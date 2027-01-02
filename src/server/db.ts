@@ -5,7 +5,7 @@ import { PrismaClient } from "@/generated/prisma/client";
 const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient };
 
 function create() {
-  const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL!, max: 10 });
+  const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL!, max: process.env.VERCEL ? 3 : 10 });
   return new PrismaClient({ adapter });
 }
 

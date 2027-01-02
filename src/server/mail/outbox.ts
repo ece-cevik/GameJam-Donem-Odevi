@@ -1,7 +1,7 @@
 import "server-only";
-import { mkdir, writeFile } from "node:fs/promises";
-import path from "node:path";
+import { putObject } from "../object-store";
 import nodemailer from "nodemailer";
+import { after } from "next/server";
 import { db, type Tx } from "../db";
 import { renderTemplate } from "./templates";
 
@@ -18,9 +18,24 @@ export async function queueEmail(
   tx: Tx | typeof db = db,
 ) {
   const { subject, text, html } = await renderTemplate(template, vars);
-  return tx.emailOutbox.create({
+  const rec = await tx.emailOutbox.create({
     data: { to, subject, text, html, relatedType: related?.type, relatedId: related?.id },
   });
+  scheduleOutboxAfterResponse();
+  return rec;
+}
+
+/**
+ * Sunucusuz ortamda (Vercel) sürekli çalışan worker yoktur: kuyruğa e-posta eklendiğinde
+ * yanıt gönderildikten sonra kuyruk işlenir. Worker/cron bağlamında (istek yoksa) sessizce atlanır.
+ */
+function scheduleOutboxAfterResponse() {
+  if (!process.env.VERCEL) return;
+  try {
+    after(() => processOutbox().catch((e) => console.error("[outbox] hata:", e instanceof Error ? e.message : e)));
+  } catch {
+    /* istek bağlamı dışında */
+  }
 }
 
 const MAX_ATTEMPTS = 6;
@@ -43,9 +58,7 @@ function defaultSender(): Sender {
   }
   // Geliştirme / yerel deneme (MAIL_DEV_FILES=1): gerçek gönderim yerine dosyaya yaz (storage/mail-dev)
   return async (m) => {
-    const dir = path.resolve(process.env.STORAGE_DIR || "./storage", "mail-dev");
-    await mkdir(dir, { recursive: true });
-    await writeFile(path.join(dir, `${Date.now()}-${Math.random().toString(36).slice(2)}.json`), JSON.stringify(m, null, 2));
+    await putObject(`mail-dev/${Date.now()}-${Math.random().toString(36).slice(2)}.json`, JSON.stringify(m, null, 2), "application/json");
   };
 }
 
